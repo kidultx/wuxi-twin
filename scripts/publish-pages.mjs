@@ -33,7 +33,9 @@ try {
 
   git(['read-tree', '--empty'])
   for (const [path, local] of files) {
-    const data = local ? readFileSync(local) : Buffer.alloc(0)
+    // Keep the marker file non-empty so macOS Git does not leave an empty
+    // stdin hash-object process waiting for EOF during a Pages publish.
+    const data = local ? readFileSync(local) : Buffer.from('\n')
     const blob = git(['hash-object', '-w', '--stdin'], data)
     git(['update-index', '--add', '--cacheinfo', '100644,' + blob + ',' + path])
   }
