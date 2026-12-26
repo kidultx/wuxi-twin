@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f4e9" />
     <meta
       name="description"
-      content="无锡漫游是一张可离线探索的无锡景区三维地图。去鼋头渚赏樱，在清名桥乘船，登临灵山大佛。"
+      content="从无锡地图进入六处离线三维景区。赏鼋头渚樱花，登临灵山，乘船穿过清名桥，沿寄畅园的水廊观鱼，坐上蠡湖摩天轮，在拈花湾看灯。"
     />
     <title>无锡漫游 · Wuxi Twin</title>
     <style>
@@ -66,8 +66,16 @@
         <div class="tagline"><span>WUXI TWIN</span><i></i>景区数字孪生地图</div>
       </header>
       <nav>
-        <button id="catalog" data-icon="map" title="景区目录">景区目录</button>
-        <button id="about" data-icon="info" title="关于无锡漫游"></button>
+        <button id="catalog" data-icon="map" title="景区目录" aria-haspopup="dialog" aria-controls="list">
+          景区目录
+        </button>
+        <button
+          id="about"
+          data-icon="info"
+          title="关于无锡漫游"
+          aria-haspopup="dialog"
+          aria-controls="info"
+        ></button>
       </nav>
       <article aria-label="景区介绍">
         <div class="card">
@@ -106,11 +114,11 @@
         <button class="close" title="关闭" data-icon="x"></button>
         <h3>关于无锡漫游</h3>
         <p>
-          这是一张开源的无锡三维景区地图。选择手绘地标，再点「进入三维景区」。左右方向键可切换目的地，点击指北针恢复全图。下载按钮可保存当前景区的独立网页。
+          选择手绘地标，再点「进入三维景区」。按左右方向键切换目的地，点击指北针恢复全图。进入景区后，点「无锡漫游」旁的下箭头可直接换景。首页下载按钮可保存单景离线网页。
         </p>
         <p>
           首页采用 WGS 84
-          经纬度，景区按局部米制坐标近似重建。季节、光照、水面和船位均为模拟。地图已概化，仅供游览展示。
+          经纬度，景区按局部米制坐标近似重建。季节、灯光、水面、船位和摩天轮运行均为模拟。地图已概化，仅供游览展示。
         </p>
         <div id="meta"></div>
         <p class="fine">

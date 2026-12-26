@@ -37,6 +37,8 @@ const out = shell
       text(new URL('../LICENSE', import.meta.resolve('three'))) +
       '\n' +
       text('assets/OFL.txt') +
+      '\n' +
+      text('../../shared/assets/fflate-LICENSE.txt') +
       '-->\n</head>'
   )
 mkdirSync('dist', { recursive: true })

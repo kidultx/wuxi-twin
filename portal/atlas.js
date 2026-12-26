@@ -1,8 +1,13 @@
+import { layout } from './layout.js'
+import { unpack } from '../shared/unpack.js'
 import geo from 'atlas:geo'
+import bounds from 'atlas:bounds'
 import relief from './geo/relief.webp'
 
 // Local kilometre coordinates, centred between the old town and Mashan.
 const project = ([x, y]) => [(x - 120.202) * 94.975, (31.495 - y) * 110.878]
+const upperLeft = project([bounds[0], bounds[3]]),
+  lowerRight = project([bounds[2], bounds[1]])
 function path(lines, closed = false) {
   const p = new Path2D()
   for (const line of lines) {
@@ -13,8 +18,7 @@ function path(lines, closed = false) {
 }
 const cap = (x, a, b) => Math.max(a, Math.min(b, x))
 async function basemap() {
-  const stream = new Blob([geo]).stream().pipeThrough(new DecompressionStream('gzip'))
-  const g = await new Response(stream).json()
+  const g = JSON.parse(new TextDecoder().decode(await unpack(geo)))
   const paths = {}
   // Clip the soft shoreline bands only on broad lakes. Narrow rivers already have a bank colour.
   const wide = new Set(g.water.flatMap((rings, i) => (rings[0].length > 150 ? [i] : [])))
@@ -101,6 +105,62 @@ export function atlas(scenes, pins, select) {
     ctx = canvas.getContext('2d', { alpha: false })
   const coords = scenes.map((s) => project(s.anchor))
   const touches = new Map()
+  const art = pins.map((node) => node.querySelector('.art'))
+  let placed = [],
+    obstacles = []
+  function measure() {
+    const map = canvas.getBoundingClientRect()
+    obstacles = ['#tools', 'nav', 'header', '#credit', '#scale']
+      .map((q) => {
+        const r = $(q).getBoundingClientRect()
+        return { x0: r.left - map.left, y0: r.top - map.top, x1: r.right - map.left, y1: r.bottom - map.top }
+      })
+      .filter((r) => r.x1 > 0 && r.y1 > 0)
+  }
+  function positionPins() {
+    const anchors = coords.map((p, id) => {
+      const [x, y] = toScreen(p)
+      return { x, y, id, chars: scenes[id].name.length }
+    })
+    const { size, type, labelH, boxes } = layout(
+      anchors,
+      width,
+      height,
+      obstacles,
+      Math.min(1.18, Math.pow(zoom, 0.16))
+    )
+    const layer = $('#markers')
+    layer.style.setProperty('--size', size + 'px')
+    layer.style.setProperty('--type', type + 'px')
+    layer.style.setProperty('--label-h', labelH + 'px')
+    placed = boxes
+    for (const { id, x, y } of anchors) {
+      const mark = placed.find((b) => b.id === id)
+      const pin = pins[id]
+      pin.hidden = !mark
+      if (!mark) continue
+      pin.style.left = x + 'px'
+      pin.style.top = y + 'px'
+      art[id].style.left = mark.cx - x + 'px'
+      art[id].style.top = mark.cy - y + 'px'
+    }
+  }
+  function leaders() {
+    ctx.save()
+    ctx.lineCap = 'round'
+    for (const b of placed) {
+      ctx.beginPath()
+      ctx.moveTo(b.x, b.y)
+      ctx.lineTo(b.cx, b.cy > b.y ? b.y0 + b.h * 0.35 : b.y1 - b.h * 0.13)
+      ctx.lineWidth = 3
+      ctx.strokeStyle = '#fffcefcb'
+      ctx.stroke()
+      ctx.lineWidth = 1.3
+      ctx.strokeStyle = b.id === select() ? '#b63d29' : '#27544c'
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
   const minX = Math.min(-10.55, ...coords.map((p) => p[0]))
   const maxX = Math.max(10.55, ...coords.map((p) => p[0]))
   const minY = Math.min(-7, ...coords.map((p) => p[1]))
@@ -130,15 +190,15 @@ export function atlas(scenes, pins, select) {
       (x > width - 75 && y > height - 310)
     )
       return
+    const w = name.length * size * 0.48
     if (
-      coords.some((p) => {
-        const [a, b] = toScreen(p)
-        return (
-          Math.abs(x - a) < (small ? 66 : 106) && y - b > -(small ? 93 : 157) && y - b < (small ? 50 : 67)
-        )
-      })
+      placed.some(
+        (b) =>
+          x + w > b.x0 - 4 && x - w < b.x1 + 4 && y + size * 0.56 > b.y0 - 4 && y - size * 0.56 < b.y1 + 4
+      )
     )
       return
+    if (placed.some((b) => Math.abs(x - b.x) < w + 10 && Math.abs(y - b.y) < size * 0.6 + 11)) return
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(rotation)
@@ -178,8 +238,8 @@ export function atlas(scenes, pins, select) {
     if (draw) draw(ctx, scale, zoom)
     ctx.restore()
     // Feather map edges on tall screens or ultrawide monitors.
-    const [l, t] = toScreen(project([119.91, 31.69])),
-      [r, b] = toScreen(project([120.49, 31.33]))
+    const [l, t] = toScreen(upperLeft),
+      [r, b] = toScreen(lowerRight)
     const fade = (x, y, w, h, dx, dy) => {
       const g = ctx.createLinearGradient(x, y, x + dx, y + dy)
       g.addColorStop(0, '#f3f0df')
@@ -191,6 +251,7 @@ export function atlas(scenes, pins, select) {
     if (b < height + 1) fade(0, b + 2, width, -63, 0, -62)
     if (l > -1) fade(l - 2, 0, 63, height, 62, 0)
     if (r < width + 1) fade(r + 2, 0, -63, height, -62, 0)
+    positionPins()
     const f = cap(width / 920, 0.71, 1.08) * cap(Math.sqrt(zoom), 0.92, 1.24)
     const green = '#597261',
       blue = '#256e70',
@@ -217,12 +278,7 @@ export function atlas(scenes, pins, select) {
       boat(120.206, 31.484, 0.84 * f)
       boat(120.193, 31.477, 0.53 * f)
     }
-    for (let i = 0; i < pins.length; i++) {
-      const [x, y] = toScreen(coords[i])
-      pins[i].style.left = x + 'px'
-      pins[i].style.top = y + 'px'
-      pins[i].hidden = x < 0 || x > width || y < 0 || y > height
-    }
+    leaders()
     const km = [0.1, 0.2, 0.5, 1, 2, 5, 10].filter((k) => k * scale < (small ? 50 : 90)).pop() || 0.1
     $('#scale span').textContent = km >= 1 ? km + ' km' : Math.round(km * 1000) + ' m'
     $('#scale i').style.width = km * scale + 'px'
@@ -231,8 +287,8 @@ export function atlas(scenes, pins, select) {
   }
   function redraw() {
     scale = base * zoom
-    const left = project([119.91, 31.69]),
-      right = project([120.49, 31.33])
+    const left = upperLeft,
+      right = lowerRight
     cx = cap(cx, Math.min(0, left[0] + ox / scale), Math.max(0, right[0] - (width - ox) / scale))
     cy = cap(cy, Math.min(0, left[1] + oy / scale), Math.max(0, right[1] - (height - oy) / scale))
     if (!next) next = requestAnimationFrame(paint)
@@ -252,11 +308,12 @@ export function atlas(scenes, pins, select) {
     canvas.height = Math.floor(height * pixel)
     const portrait = innerWidth <= 1024 && innerHeight >= innerWidth
     ox = width * 0.493
-    oy = height * (portrait ? 0.58 : 0.55)
+    oy = height * (portrait ? 0.615 : 0.59)
     base = Math.min(
-      (width * (portrait ? 0.684 : 0.673)) / (maxX - minX),
-      (height * (portrait ? 0.44 : 0.519)) / (maxY - minY)
+      (width * (portrait ? 0.68 : 0.698)) / (maxX - minX),
+      (height * (portrait ? 0.47 : 0.55)) / (maxY - minY)
     )
+    measure()
     reset()
   }
   function zoomAt(factor, x = ox, y = oy) {
@@ -277,15 +334,29 @@ export function atlas(scenes, pins, select) {
     return [e.clientX - r.left, e.clientY - r.top]
   }
   const dist = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1])
-  canvas.onpointerdown = (e) => {
-    touches.set(e.pointerId, local(e))
-    canvas.setPointerCapture(e.pointerId)
+  // Use the same gesture plane for the map and the illustrations. A drag
+  // starting on a landmark must pan the map without opening that scene.
+  const surface = $('#map')
+  let start,
+    dragging = false
+  surface.onpointerdown = (e) => {
+    if (e.button !== 0 || !e.target.closest('#land,.pin')) return
+    const p = local(e)
+    if (!touches.size) {
+      start = p
+      dragging = false
+    } else dragging = true
+    touches.set(e.pointerId, p)
+    const button = e.target.closest('.pin')
+    ;(button || canvas).setPointerCapture(e.pointerId)
   }
-  canvas.onpointermove = (e) => {
+  surface.onpointermove = (e) => {
     const p = touches.get(e.pointerId)
     if (!p) return
     const q = local(e),
       last = [...touches.values()]
+    if (!dragging && dist([start, q]) < 5) return
+    dragging = true
     touches.set(e.pointerId, q)
     const all = [...touches.values()]
     cx -= (q[0] - p[0]) / (scale * all.length)
@@ -294,13 +365,24 @@ export function atlas(scenes, pins, select) {
       zoomAt(dist(all) / dist(last), (all[0][0] + all[1][0]) / 2, (all[0][1] + all[1][1]) / 2)
     redraw()
   }
-  canvas.onlostpointercapture =
-    canvas.onpointercancel =
-    canvas.onpointerup =
+  surface.onlostpointercapture =
+    surface.onpointercancel =
+    surface.onpointerup =
       (e) => touches.delete(e.pointerId)
-  canvas.addEventListener(
+  surface.addEventListener(
+    'click',
+    (e) => {
+      if (dragging && e.detail && e.target.closest('.pin')) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    },
+    true
+  )
+  surface.addEventListener(
     'wheel',
     (e) => {
+      if (!e.target.closest('#land,.pin')) return
       e.preventDefault()
       zoomAt(Math.exp(-e.deltaY * 0.0025), ...local(e))
     },
@@ -319,11 +401,15 @@ export function atlas(scenes, pins, select) {
       redraw()
     })
     .catch((e) => console.warn(e))
-  document.fonts.ready.then(redraw)
+  document.fonts.ready.then(() => {
+    measure()
+    redraw()
+  })
   return {
     reveal(i) {
       const [x, y] = toScreen(coords[i])
-      if (x < 50 || x > width - 50 || y < 110 || y > height - 60) reset()
+      if (x < 30 || x > width - 30 || y < 78 || y > height - 46) reset()
+      else redraw()
     }
   }
 }

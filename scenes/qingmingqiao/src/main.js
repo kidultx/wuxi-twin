@@ -204,7 +204,7 @@ function frame(now) {
   requestAnimationFrame(frame)
   const delta = Math.min(0.5, (now - prev) / 1000)
   prev = now
-  if (document.hidden || panel.open) return
+  if (document.hidden || panel.open || document.querySelector('#atlas-chooser[open]')) return
   const { camera, focus } = api
   if (transition) {
     const m = transition,

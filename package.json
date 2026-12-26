@@ -1,15 +1,17 @@
 {
-  "name": "wuxi-twin",
-  "version": "0.2.0",
+  "name": "wx-twin",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "capture": "cd scenes/qingmingqiao && node tools/capture.mjs",
-    "test": "npm run build && node scripts/test.mjs",
+    "capture": "node scripts/capture.mjs",
+    "test": "npm run build && node --test scripts/project.test.mjs && node scripts/test.mjs && node scenes/jichang-garden/tools/check.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "models": "node scripts/models.mjs",
-    "markers": "node scripts/markers.mjs"
+    "markers": "node scripts/markers.mjs",
+    "release": "npm run build && node scripts/release.mjs",
+    "test:tours": "npm run build && node scripts/test-tours.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
@@ -20,5 +22,8 @@
     "sharp": "^0.35.6"
   },
   "license": "MIT",
-  "description": "无锡漫游 · 可离线运行的无锡景区三维地图"
+  "description": "无锡漫游 · 六景联游的离线三维地图",
+  "engines": {
+    "node": ">=20.10.0"
+  }
 }

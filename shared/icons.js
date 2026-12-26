@@ -1,4 +1,11 @@
-const icons = {
+export const icons = {
+  walk: '<circle cx="13.6" cy="4.1" r="2.1"/><path d="m4 12 3.4-3.8 4-.2 4.2 5 4.4.5M11.4 8 10 14l4.5 2.4 1.9 5.4M10 14l-2 5.5-4 2"/>',
+  wheel:
+    '<circle cx="12" cy="10.7" r="8.4"/><path d="m6.5 22 5.5-11 5.5 11M12 2v8.6M4 8l8 2.6L20 8m-15 7 7-4.4 7 4.4M5 22h14"/><circle cx="12" cy="10.7" r="1.4"/>',
+  restart: '<path d="M3.5 10A8.6 8.6 0 1 1 5 17M3.5 3.8V10H10"/>',
+  locate:
+    '<circle cx="12" cy="12" r="7.5"/><path d="M12 2v4m10 6h-4M2 12h4m6 10v-4"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  chapter: '<path d="M3 4.5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 6.5v14"/>',
   expand: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
   shrink: '<path d="M3 8h5V3m8 0v5h5M3 16h5v5m13-5h-5v5"/>',
   info: '<circle cx="12" cy="12" r="9.1"/><path d="M10.8 11h1.4v5.5h1.1M12 7.5h.01" stroke-width="2.1"/>',

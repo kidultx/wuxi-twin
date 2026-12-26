@@ -1,0 +1,30 @@
+{
+  "id": "jichang-garden",
+  "order": 4,
+  "name": "寄畅园",
+  "en": "Jichang Garden",
+  "district": "梁溪区",
+  "theme": "惠山古镇",
+  "intro": "隔着锦汇漪看红枫掩映知鱼槛。过七星桥，沿廊走进画里，找一找远处的龙光塔。",
+  "cover": "assets/view0.webp",
+  "symbol": "assets/marker.svg",
+  "anchor": [120.26645, 31.58252],
+  "origin": [120.26645, 31.58252],
+  "zBearing": 180,
+  "metresPerDegree": [94965, 110878],
+  "datum": "模型锦汇漪水面",
+  "features": ["沿廊观鱼", "七星桥", "借景锡山"],
+  "sources": [
+    "https://daj.wuxi.gov.cn/doc/2013/02/28/2426783.shtml",
+    "https://zgh.wuxi.gov.cn/doc/2025/04/17/4545666.shtml",
+    "https://www.wuxi.gov.cn/doc/2024/08/05/4369781.shtml",
+    "https://en.wuxi.gov.cn/2024-12/05/c_1061849.htm",
+    "https://gdylzz.ijournals.cn/gdyl/article/pdf/202204019",
+    "https://tjfj.tongji.edu.cn/fe/21/c20567a196129/page.htm",
+    "https://jsnews.jschina.com.cn/wx/a/201810/t20181018_1977700.shtml",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/way/987268616"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 模拟季相"
+}

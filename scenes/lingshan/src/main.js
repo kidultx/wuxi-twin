@@ -148,6 +148,7 @@ function frame(t){
   request=0
   if(!world)return
   const dt=clamp(t-last,1,55);last=t
+  if(document.querySelector('#atlas-chooser[open]')){tick();return}
   let keep=orbit
   if(moving){
     let s=moving.duration?clamp((t-moving.start)/moving.duration):1

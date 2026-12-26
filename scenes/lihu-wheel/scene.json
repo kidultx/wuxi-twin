@@ -1,0 +1,27 @@
+{
+  "id": "lihu-wheel",
+  "order": 5,
+  "name": "蠡湖摩天轮",
+  "en": "Star of Taihu",
+  "district": "滨湖区",
+  "theme": "太湖之星",
+  "intro": "从水上站台登舱，俯瞰蠡湖大桥和对岸的群山。入夜后，沿湖栈道映出彩色的轮廓。",
+  "cover": "assets/view0.webp",
+  "anchor": [120.2609279, 31.5208018],
+  "origin": [120.2609279, 31.5208018],
+  "zBearing": 180,
+  "metresPerDegree": [94975, 110878],
+  "datum": "模型湖面",
+  "features": ["乘坐一圈", "湖心夜色", "俯瞰蠡湖"],
+  "sources": [
+    "https://www.senyo.co.jp/ferriswheel/gw-cmt/",
+    "https://bigdata.wuxi.gov.cn/doc/2024/09/05/4387373.shtml",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/6435488242",
+    "https://www.openstreetmap.org/relation/10288096",
+    "https://www.openstreetmap.org/way/147964646"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 模拟运行",
+  "symbol": "assets/marker.svg"
+}

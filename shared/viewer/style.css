@@ -1,0 +1,600 @@
+/* Scene-specific accents keep the same controls across day and night. */
+body {
+  --panel: rgba(15, 38, 42, 0.62);
+  --gold: #ffdda3;
+  --paper: #fff9ed;
+}
+body[data-scene='jichang-garden'] {
+  --panel: rgba(23, 48, 34, 0.64);
+  --gold: #ffdaa1;
+}
+body[data-scene='lihu-wheel'] {
+  --panel: rgba(16, 41, 61, 0.64);
+  --gold: #ffe3ad;
+}
+body[data-scene='nianhuawan'] {
+  --panel: rgba(22, 26, 54, 0.66);
+  --gold: #ffda94;
+}
+.glass {
+  background: var(--panel);
+  border-color: #fffbee4d;
+  backdrop-filter: blur(15px) saturate(1.15);
+}
+.loading .interactive {
+  pointer-events: none;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+header {
+  z-index: 3;
+}
+.brand {
+  filter: drop-shadow(0 1px 7px #14242840);
+}
+.brand small {
+  font-weight: 500;
+}
+.shade {
+  background: linear-gradient(#081c2e8c, transparent 23%, transparent 70%, #03152185);
+}
+#marker {
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 22px;
+  backdrop-filter: blur(8px);
+  transition:
+    opacity 0.18s,
+    background 0.18s;
+}
+#marker .i {
+  width: 16px;
+  height: 16px;
+}
+#marker:after {
+  height: 25px;
+}
+#marker:before {
+  position: absolute;
+  content: '';
+  top: calc(100% + 23px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #fff5;
+}
+#state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  bottom: max(20vh, 150px);
+  border-radius: 26px;
+  padding: 9px 17px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.loading #state:before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.7px solid #fff7;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#board {
+  background: var(--paper);
+  color: #244640;
+  border: 1px solid #ffffffe6;
+  box-shadow: 0 4px 16px #03152647;
+  gap: 10px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+#board .i {
+  color: #a8492c;
+}
+#views,
+#steps {
+  position: relative;
+}
+#views {
+  max-width: min(92vw, calc(100vw - 205px));
+  overscroll-behavior-x: contain;
+}
+#views button {
+  scroll-snap-align: center;
+}
+#views button[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px #fff4;
+}
+#views img {
+  transition: transform 0.45s;
+  pointer-events: none;
+}
+#views span {
+  font-weight: 500;
+  white-space: nowrap;
+  text-shadow: 0 1px 5px #0017;
+}
+#voyage {
+  border-radius: 25px;
+  padding: 8px 13px 10px;
+  display: block;
+  width: min(570px, 91vw);
+  overflow: hidden;
+}
+#steps {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 35px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #ffffff29;
+}
+#steps button {
+  flex: 1 0 auto;
+  color: #fff9e4d9;
+  padding: 0 11px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  min-width: 0;
+  min-height: 31px;
+}
+#steps button[aria-current='step'] {
+  background: #fff3d329;
+  color: var(--gold);
+}
+#track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+#playing {
+  background: var(--gold);
+  color: #283834;
+  min-width: 38px;
+  min-height: 38px;
+}
+#playing .i {
+  width: 18px;
+}
+#timeline {
+  flex: 1;
+  min-width: 0;
+  margin: 0 6px;
+}
+#position {
+  display: block;
+  margin-top: 2px;
+  height: 19px;
+  outline-offset: 1px;
+  touch-action: none;
+}
+#elapsed {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#route {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 91px);
+}
+#center,
+#exit {
+  min-width: 31px;
+  min-height: 32px;
+}
+#exit .i {
+  width: 23px;
+  height: 23px;
+}
+.riding aside {
+  top: 50%;
+}
+dialog {
+  width: min(448px, 92vw);
+  color: #233b34;
+  max-height: 86dvh;
+  padding: 29px 31px;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+dialog a {
+  display: inline-block;
+  color: #835930;
+  margin-top: 7px;
+  margin-right: 8px;
+  text-underline-offset: 3px;
+}
+dialog p {
+  margin: 10px auto 15px;
+  line-height: 1.79;
+}
+dialog small {
+  font-size: 12px;
+}
+dialog h2 {
+  font-size: 41px;
+  margin: 9px 0 14px;
+}
+dialog h3 {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  margin: 16px 0 0;
+}
+dl {
+  justify-content: flex-start;
+  column-gap: 22px;
+  row-gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+dd {
+  font:
+    600 17px/1.33 Georgia,
+    'Songti SC',
+    serif;
+}
+.detail {
+  background: #214c3c0e;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border-left: 2px solid #a3583d;
+}
+.detail strong {
+  font-size: 15px;
+  color: #864127;
+}
+.detail p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.source {
+  line-height: 1.65;
+}
+button:active {
+  scale: 0.96;
+}
+@media (hover: hover) {
+  #board:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+  #views button:hover img {
+    transform: scale(1.09);
+  }
+  #steps button:hover {
+    background: #fff2;
+  }
+  #marker:hover {
+    background: #1a3c3ad9;
+  }
+}
+@media (max-width: 870px), (max-height: 560px) {
+  #views {
+    max-width: calc(100vw - 182px);
+  }
+  #views button {
+    width: 82px;
+  }
+  #views span {
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 700px) and (min-height: 491px) {
+  footer {
+    flex-direction: column;
+  }
+  #views {
+    max-width: calc(100vw - 26px);
+    scroll-snap-type: x proximity;
+  }
+  #views button {
+    width: clamp(70px, 19.6vw, 90px);
+    height: 54px;
+  }
+  #views span {
+    font-size: 12px;
+  }
+  #board {
+    min-height: 41px;
+    padding: 0 17px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 630px) {
+  .brand h1 {
+    font-size: clamp(30px, 8.9vw, 37px);
+  }
+  body[data-scene='lihu-wheel'] h1 {
+    font-size: clamp(25px, 7.7vw, 35px);
+    letter-spacing: 0;
+  }
+  .brand small {
+    letter-spacing: 0.12em;
+  }
+  #modes button {
+    font-size: 0;
+    padding: 0 6px;
+    gap: 0;
+  }
+  #state {
+    bottom: 159px;
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+  #marker {
+    font-size: 12px;
+    min-height: 30px;
+  }
+  #voyage {
+    width: calc(100vw - 24px);
+    border-radius: 20px;
+    padding: 8px 10px;
+  }
+  #steps button {
+    font-size: clamp(11.5px, 3.25vw, 13px);
+    padding: 0 clamp(3px, 1.05vw, 7px);
+  }
+  #timeline {
+    margin: 0 1px 0 3px;
+  }
+  #track {
+    gap: 5px;
+  }
+  #elapsed {
+    font-size: 11px;
+  }
+  #playing {
+    min-width: 33px;
+    min-height: 33px;
+  }
+  #route {
+    font-size: 12px;
+    max-width: calc(100% - 78px);
+  }
+  dialog {
+    padding: 24px;
+  }
+  dd {
+    font-size: 15px;
+  }
+  dl {
+    gap: 12px;
+  }
+}
+@media (max-width: 428px) {
+  body[data-scene='lihu-wheel'] #full {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  body {
+    --edge: 11px;
+    --s: 33px;
+  }
+  #modes button {
+    min-width: 24px;
+    padding: 0 4px;
+  }
+}
+@media (max-height: 490px) {
+  #voyage {
+    padding: 6px 10px;
+    border-radius: 16px;
+    width: min(500px, 78vw);
+  }
+  #steps {
+    min-height: 23px;
+    padding-bottom: 3px;
+  }
+  #steps button {
+    min-height: 23px;
+    font-size: 12px;
+  }
+  #track {
+    padding: 3px 0 0;
+  }
+  #track button {
+    min-width: 30px;
+    min-height: 30px;
+  }
+  #position {
+    height: 14px;
+  }
+  #views button {
+    height: 45px;
+    width: 69px;
+  }
+  #views span {
+    font-size: 11px;
+  }
+  .brand h1 {
+    font-size: 29px;
+  }
+  #state {
+    bottom: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading #state:before {
+    animation: none;
+  }
+}
+
+/* Live plan stays out of the way of the view picker and the route timeline. */
+.loading #show-plan,
+.still #show-plan,
+.still #plan,
+.clean #plan {
+  display: none !important;
+}
+#show-plan[aria-expanded='true'] {
+  color: var(--gold);
+  background: #fff2;
+}
+#plan {
+  position: absolute;
+  width: min(326px, 31vw);
+  bottom: max(calc(4vh + 130px), calc(128px + env(safe-area-inset-bottom)));
+  left: var(--edge);
+  z-index: 2;
+  box-shadow: 0 6px 28px #07191c45;
+  border: 1px solid #fff7;
+  border-radius: 19px;
+  padding: 0 8px 9px;
+  background: var(--panel);
+}
+#plan-map {
+  position: relative;
+  display: block;
+  inset: auto;
+  cursor: default;
+  touch-action: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  border-radius: 12px;
+}
+.plan-title,
+.plan-data > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.plan-title {
+  padding: 3px 0 3px 6px;
+  gap: 10px;
+}
+.plan-title strong {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+#plan-scale {
+  color: #fffae4d9;
+  font-size: 12px;
+}
+#close-plan {
+  margin-left: auto;
+  min-width: 30px;
+  min-height: 30px;
+}
+#close-plan .i {
+  width: 17px;
+  height: 17px;
+}
+.plan-data {
+  line-height: 1.62;
+  padding: 7px 7px 0;
+  letter-spacing: 0.018em;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-data > div:last-child {
+  color: var(--gold);
+}
+#plan-location + span {
+  font-size: 11px;
+  color: #fffbecda;
+}
+@media (max-width: 930px), (max-height: 630px) {
+  #plan {
+    width: min(273px, calc(100vw - 106px));
+    left: var(--edge);
+    bottom: max(135px, calc(120px + env(safe-area-inset-bottom)));
+    padding: 0 7px 7px;
+    border-radius: 16px;
+  }
+  .plan-title {
+    padding: 1px 0 1px 4px;
+  }
+  .plan-title strong {
+    font-size: 13px;
+  }
+  #plan-scale,
+  .plan-data {
+    font-size: 12px;
+  }
+  .plan-data {
+    padding: 5px 4px 0;
+  }
+}
+@media (max-width: 700px) and (min-height: 491px) {
+  #plan {
+    bottom: max(155px, calc(140px + env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 370px) {
+  #plan {
+    width: calc(100vw - 81px);
+  }
+  #plan-location,
+  #plan-location + span {
+    font-size: 11px;
+  }
+}
+@media (max-height: 490px) {
+  #plan {
+    bottom: 96px;
+    left: 12px;
+    width: min(239px, 60vh);
+    padding: 0 6px 6px;
+  }
+  .plan-title {
+    padding: 0 0 0 4px;
+  }
+  .plan-title strong {
+    font-size: 12px;
+  }
+  #plan-scale,
+  .plan-data,
+  #plan-location + span {
+    font-size: 11px;
+  }
+  #close-plan {
+    min-width: 26px;
+    min-height: 26px;
+  }
+  .plan-data {
+    line-height: 1.42;
+  }
+  .plan-data > div {
+    white-space: nowrap;
+  }
+  .plan-data > div:first-child {
+    display: none;
+  }
+}
+@media (max-height: 410px) {
+  #plan {
+    width: min(230px, calc((100vh - 219px) * 1.6));
+  }
+  #plan-scale {
+    display: none;
+  }
+}
+@media (max-height: 365px) {
+  #plan-map {
+    border-radius: 7px;
+  }
+  .plan-data {
+    display: none;
+  }
+}

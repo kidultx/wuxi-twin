@@ -1,58 +1,74 @@
 # 无锡漫游 · Wuxi Twin
 
-从一张无锡地图进入三处可以自由观察的三维景区。项目以公开地形、岸线和建筑尺寸为参考，用 Three.js 生成场景。水面、光影、四季、行人和游船均为本地模拟。当前版本没有接入现场传感器或实时客流。
+从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接六处三维景区。所有模型、地图、字体和纹理随网页加载，解压后就能离线使用。
 
-![无锡漫游总图，选择鼋头渚、灵山大佛或清名桥](docs/atlas.jpg)
+![六景总图，选中鼋头渚](docs/atlas.jpg)
 
-| 景区 | 推荐体验 | 资料与源码 |
+## 先去哪里
+
+| 景区 | 推荐体验 | 单体模型 |
 | --- | --- | --- |
-| 鼋头渚 | 在长春桥切换四季，在小地图跟随太湖游船，测量地表距离 | [景区说明](scenes/yuantouzhu/README.md) · [地理数据](scenes/yuantouzhu/geo/README.md) |
-| 灵山大佛 | 沿中轴走近大佛，切换高度标注，查看莲座和佛像手印 | [景区说明](scenes/lingshan/README.md) · [模型](scenes/lingshan/models/lingshan.glb) |
-| 南长街 · 清名桥 | 在船头穿过石拱桥，或在南长街灯笼下步行。两条路线都可暂停、拖动和重播 | [景区说明](scenes/qingmingqiao/README.md) · [模型](scenes/qingmingqiao/models/) |
+| [鼋头渚](scenes/yuantouzhu/README.md) | 在长春桥切换四季，跟随游船驶向太湖仙岛，试用地表测距 | [桥、楼、船等 8 件](scenes/yuantouzhu/models/) |
+| [灵山大佛](scenes/lingshan/README.md) | 沿中轴走近大佛，切换标高，查看莲座和手印 | [佛身、莲座与基座](scenes/lingshan/models/lingshan.glb) |
+| [南长街 · 清名桥](scenes/qingmingqiao/README.md) | 乘画舫穿过桥洞，或沿灯笼下的河街步行 | [石拱桥、画舫和民居](scenes/qingmingqiao/models/) |
+| [寄畅园](scenes/jichang-garden/README.md) | 从七星桥穿过月洞门，在「知鱼槛」轻点水面，看锦鲤游开 | [两座水榭、七星桥和龙光塔](scenes/jichang-garden/models/) |
+| [蠡湖摩天轮](scenes/lihu-wheel/README.md) | 进入 01 号舱，打开定位图，随转轮上升、远眺蠡湖大桥 | [太湖之星与 64 个活动座舱](scenes/lihu-wheel/models/star-of-taihu.glb) |
+| [拈花湾](scenes/nianhuawan/README.md) | 沿香月花街看拈花塔逐层点亮，越过屋脊抵达五灯湖 | [拈花塔](scenes/nianhuawan/models/nianhua-pagoda.glb) |
 
-![清名桥夜色与画舫](docs/canal.jpg)
+| [寄畅园](scenes/jichang-garden/assets/view0.webp) | [蠡湖摩天轮](scenes/lihu-wheel/assets/view0.webp) | [拈花湾](scenes/nianhuawan/assets/view0.webp) |
+| --- | --- | --- |
+| ![秋枫与锦汇漪](scenes/jichang-garden/assets/view0.webp) | ![水面上方的太湖之星](scenes/lihu-wheel/assets/view0.webp) | ![香月花街尽头的拈花塔](scenes/nianhuawan/assets/view0.webp) |
 
 ## 离线游览
 
-解压离线包，保留 `scenes` 目录与首页的相对位置，双击 `index.html`。选中地图上的地标，再点「进入三维景区」。景区左上角的「无锡漫游」会回到对应的地图位置。首页的下载按钮可将选中景区另存为一个独立网页。
+解压离线包，再双击 `index.html`。请保留首页与 `scenes/` 的相对位置。浏览器需要 WebGL 2 才能实时渲染三维场景。无法使用三维加速时仍可浏览预渲染视点。
 
-- 拖动地图平移，滚轮或双指缩放，点击指北针恢复总图。按左右方向键换景。
-- 三维游览支持鼠标与触屏。建议使用支持 WebGL 2 和 DecompressionStream 的现代浏览器。禁用三维加速时，可浏览预先渲染的视图。
-- 地图首页只包含地理数据、地标和封面。打开单景后才载入对应的三维程序。所有资源均来自本地，只有主动点击参考资料链接时才需要联网。
+- **选景**　拖动总图，滚轮或双指缩放。地图圆点定位在景区经纬度，插图会避开相邻地标。点指北针恢复全图。
+- **进出景区**　点地标或「景区目录」，再点「进入三维景区」。左上角的「无锡漫游」返回地图，旁边的下箭头可以直接切换到其他景区。
+- **带走单景**　在总图点进入按钮右侧的下载图标，保存当前景区的独立 HTML。单景文件无需其他目录，自动隐藏站内导航。
+- **观察与漫游**　寄畅园、蠡湖摩天轮和拈花湾各有六个视点、三档光照和一条可暂停的游线。拖动画面环顾，双击复位。游线中可点击节点或拖动进度条，按 Esc 返回自由视角。
+- **空间定位**　在这三景中按 M 或点右侧地图图标，查看镜头对应的模拟经纬度、相对水面的高度和朝向。摩天轮乘坐时定位图会换成立面图，显示座舱位置。
+
+![乘摩天轮到达最高处时的同步舱位示意](docs/wheel-ride.jpg)
 
 ## 从源码运行
 
-建议 Node.js 22 或 24。在仓库根目录执行下列命令。
+推荐 Node.js 22 或 24。在项目根目录运行下列命令。
 
 ```sh
 npm ci
 npm run build
 ```
 
-直接打开 `dist/index.html`，或执行 `npm start` 在本机启动预览，默认地址为 [127.0.0.1:4173](http://127.0.0.1:4173/)。发布到静态站点时，上传 `dist/` 的全部内容即可。入口和站内链接均使用相对路径。
+打开 `dist/index.html`，或运行 `npm start` 在 [127.0.0.1:4173](http://127.0.0.1:4173/) 预览。发布到静态服务器时，上传 `dist/` 全部内容，支持子路径部署。构建使用仓库内的数据和预览图，无需地图密钥、外部服务或 Python。
 
 | 命令 | 功能 |
 | --- | --- |
-| `npm test` | 重新构建并用 Playwright 在离线状态下检查总图、三景进出、清名桥航行及步行、窄屏和静态降级 |
-| `npm run capture` | 检验船身模型穿桥范围，更新清名桥六张视图。更新后再构建 |
-| `npm run models` | 生成并回读校验三景的 12 个独立 GLB 模型，各自保存在 scenes 下的 models 目录 |
-| `npm run markers` | 从矢量绘图脚本重新生成首批三个地标插图 |
+| `npm test` | 重建后检查地理坐标、HTTP 预览、独立模型、离线六景互跳、游线、手机布局、单景下载、无 WebGL 降级，以及寄畅园路径净空与鱼群交互 |
+| `npm run test:tours` | 三条新游线同时按实际播放速度运行，逐站核对进度、舱位高度与重播 |
+| `npm run models` | 用场景的同源几何重建并回读校验 18 个 GLB。可用 `npm run models -- lihu-wheel` 单独更新 |
+| `npm run models -- --check` | 只验证已有模型，检查变换、三角面索引、包围盒、动画和外部依赖 |
+| `npm run capture -- nianhuawan` | 重绘指定场景的横屏及竖屏预览，并沿游线抽帧。修改预览后重新构建 |
+| `npm run markers` | 重新绘制总图六个 SVG 地标 |
+| `npm run release` | 重建并在 `release/` 生成离线包、模型包和 SHA-256 清单。在独立 Git 仓库中还会从 Git 已跟踪的工作区文件生成源码包 |
 
-截图和浏览器测试默认使用本机 Google Chrome。也可执行 `npx playwright install chromium`，然后设置环境变量 `BROWSER=chromium`。构建不依赖 Python 或在线地图库。地理数据的重新提取脚本和 Python 依赖见[总图数据说明](portal/geo/README.md)。
+截图和端到端测试默认使用本机 Google Chrome。也可以执行 `npx playwright install chromium` 并设置 `BROWSER=chromium`。使用 `CHECK=./test-results npm test` 可保留检查图。单景的个别导出脚本详见各自的 README。
 
-## 开发第四个景区
-
-每个场景只需通过 `scene.json` 描述入口、封面、经纬度、坐标方向和数据来源。参见[贡献指南](CONTRIBUTING.md)与[最小可运行模板](templates/scene/)。建议下一站先实现惠山古镇的寄畅园，从锦汇漪、廊道和借景开始。
+## 项目结构
 
 ```text
-portal/           总图、目录和地图绘制
-scenes/           独立景区、数据、模型与构建脚本
-shared/           共用水面、镜像、阴影、材质、图标和返回导航
-templates/scene/  可旋转的亭台示例
-scripts/          场景发现、打包、导出和测试
-docs/             资产署名与预览
+portal/           城市总图、景区目录、地理图层与插图避让
+scenes/           每个景区的代码、地物、预览、独立模型和数据说明
+shared/           水面、阴影、材质、相机、坐标变换和导航
+scripts/          场景发现、打包、导出、回读和浏览器测试
+templates/scene/  可直接加入总图的最小示例
+docs/             接口、署名与预览
 ```
 
-## 许可和数据边界
+增加景区请看[贡献指南](CONTRIBUTING.md)、[浏览器接口](docs/VIEWER.md)和[总图数据说明](portal/geo/README.md)。场景通过 `scene.json` 注册，首页和各景区的切换菜单自动更新。
 
-项目原创代码、手绘地标与原创参数模型采用 [MIT](LICENSE)。地图数据库来自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，适用 ODbL 1.0。地形、天空、字体和第三方库分别保留其原有许可或署名，详见[素材清单](docs/ATTRIBUTION.md)。场景间的高度零点独立，建筑和河岸有近似处理，请勿用于导航、工程量测或通航判断。
+## 数据边界与许可
+
+这是面向游览和开源开发的数字孪生原型。三维场景参考公开地形、开放地图、公开尺寸和图文资料，部分建筑位置、形体与高度为推估。水面、季节、灯光、鱼群、游船、交通与设备运行由本地程序模拟。各景区高度基准独立，未接入现场传感器、客流或运营系统。地图和视点读数仅供展示，请勿用于导航、工程测量或通航判断。
+
+原创代码、手绘地标和原创参数模型采用 [MIT](LICENSE)。地图数据库来自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，适用 ODbL 1.0。地形、天空、字体及外部库各自保留来源和许可，详见[素材清单](docs/ATTRIBUTION.md)。

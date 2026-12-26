@@ -12,7 +12,7 @@ const {
 })
 const read = (p) => readFileSync(p, 'utf8')
 const html = read('src/shell.html')
-  .replace('/*STYLE*/', () => read('src/ui.css'))
+  .replace('/*STYLE*/', () => read('../../shared/viewer/base.css'))
   .replace('/*FONT*/', () => readFileSync('../../shared/assets/brush.woff2').toString('base64'))
   .replace('/*APP*/', () => app.text)
   .replace(

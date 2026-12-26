@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#1b332f" />
+    <meta name="description" content="__TEXT__" />
+    <title>__TITLE__ · 无锡漫游</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main class="loading">
+      <canvas tabindex="0" aria-label="__TITLE__三维场景。拖动旋转，滚轮缩放，双击回到推荐视角。"></canvas>
+      <img id="poster" alt="__TITLE__三维导览图" draggable="false" />
+      <div class="shade"></div>
+      <button id="marker" class="glass interactive" title="查看当前视点" hidden></button>
+      <header>
+        <div class="brand">
+          <h1>__TITLE__<b>无锡</b></h1>
+          <small></small>
+        </div>
+        <nav aria-label="环境与视图">
+          <div class="glass interactive" id="modes" role="group" aria-label="模拟光照"></div>
+          <button
+            class="glass"
+            id="about"
+            title="景区档案与操作"
+            data-icon="info"
+            aria-haspopup="dialog"
+            aria-controls="sheet"
+          ></button>
+          <button class="glass" id="full" title="全屏" data-icon="expand"></button>
+        </nav>
+      </header>
+      <aside aria-label="控制视角" class="glass">
+        <button class="interactive" title="放大" data-icon="plus" id="plus"></button>
+        <button class="interactive" title="缩小" data-icon="minus" id="minus"></button>
+        <button class="interactive" title="还原视角" data-icon="home" id="home"></button>
+        <button class="interactive" title="暂停动画" data-icon="pause" id="pause"></button>
+        <button
+          title="查看视点定位图 (M)"
+          data-icon="map"
+          id="show-plan"
+          aria-controls="plan"
+          aria-expanded="false"
+          hidden
+        ></button>
+        <button title="隐藏界面" data-icon="eye" id="hide"></button>
+      </aside>
+      <section class="glass" id="plan" aria-label="模拟视点定位" hidden>
+        <div class="plan-title">
+          <strong id="plan-caption">视点定位</strong><span id="plan-scale"></span>
+          <button id="close-plan" data-icon="x" title="关闭定位图"></button>
+        </div>
+        <canvas id="plan-map" aria-label="景区局部示意图，按相机位置和方向更新"></canvas>
+        <div class="plan-data">
+          <div><span id="plan-location"></span><span>模拟</span></div>
+          <div><span id="plan-height"></span><span id="plan-angle"></span></div>
+        </div>
+      </section>
+      <button class="glass" id="reveal" title="显示界面" data-icon="off" hidden></button>
+      <div id="state" class="glass" role="status">正在载入__TITLE__…</div>
+      <footer>
+        <button id="board" class="interactive"></button>
+        <div id="views" class="glass" role="group" aria-label="推荐视点"></div>
+        <div class="glass" id="voyage" hidden>
+          <div id="steps" role="group" aria-label="跳转至游览节点"></div>
+          <div id="track">
+            <button id="playing" data-icon="pause" title="暂停游览"></button>
+            <div id="timeline">
+              <label for="position"><span id="route"></span><span id="elapsed"></span></label>
+              <input id="position" type="range" min="0" value="0" step="0.01" aria-label="游览进度" />
+            </div>
+            <button id="center" data-icon="locate" title="视线回正"></button>
+            <button id="exit" data-icon="x" title="结束游览"></button>
+          </div>
+        </div>
+      </footer>
+      <dialog id="sheet" aria-labelledby="record">
+        <button id="close" data-icon="x" title="关闭"></button>
+        <small id="category"></small>
+        <h2 id="record">__TITLE__</h2>
+        <p id="description"></p>
+        <dl></dl>
+        <div class="detail">
+          <strong id="spot"></strong>
+          <p id="note"></p>
+        </div>
+        <h3>游览方式</h3>
+        <p id="guide"></p>
+        <hr />
+        <p class="source">
+          <span id="basis"></span><br />
+          <a id="credit" target="_blank" rel="noopener"></a>
+          <a id="osm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright"
+            >© OpenStreetMap contributors</a
+          >
+        </p>
+      </dialog>
+    </main>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 // In a local export frame, serialize this self-contained page before the app starts.
 // The Blob belongs to this frame, so it can be saved without a server or a fetch.
 const single = document.documentElement.cloneNode(true)
-single.querySelector('#atlas-home')?.remove()
+single.querySelector('#atlas-nav')?.remove()
 single.querySelector('#atlas-link')?.remove()
 const link = document.createElement('a')
 const body = '<!doctype html>\n' + single.outerHTML

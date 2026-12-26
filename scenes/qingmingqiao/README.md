@@ -1,6 +1,8 @@
 # 南长街 · 清名桥
 
-在仓库根目录执行 `npm ci` 和 `npm run build`。在总图选择清名桥，或直接打开该目录下的 [dist/index.html](dist/index.html)。
+在仓库根目录执行 `npm ci` 和 `npm run build`。在总图选择清名桥，或直接打开该目录下的 `dist/index.html`。
+
+![清名桥夜景与画舫](../../docs/canal.jpg)
 
 ## 两种游览方式
 
@@ -26,6 +28,6 @@
 | [views.js](src/views.js)、[engine.js](src/engine.js) | 相机预设、船位和行人视点 |
 | [lighting.js](src/lighting.js)、[共享渲染器](../../shared/render.js) | 动态水面、平面镜像、日影与灯光 |
 
-在仓库根目录执行 `npm run capture` 重新生成缩略图。脚本每隔 5 厘米计算模型船身包围盒通过桥洞的剩余空间，并渲染五个航程时刻。检验仅用于动画防穿模，不可作为通航建议。修改后执行 `npm run build`。
+在仓库根目录执行 `npm run capture -- qingmingqiao` 重新生成缩略图。脚本每隔 5 厘米计算模型船身包围盒通过桥洞的剩余空间，并渲染五个航程时刻。检验仅用于动画防穿模，不可作为通航建议。修改后执行 `npm run build`。
 
-`npm run models` 导出并回读校验[清名桥](models/qingming-bridge.glb)、[画舫](models/canal-boat.glb)、[民居样例](models/waterfront-house.glb)。GLB 内含顶点色、普通表面和灯光分组，网页的环境灯、镜面倒影和动态效果由渲染器生成。
+`npm run models -- qingmingqiao` 导出并回读校验[清名桥](models/qingming-bridge.glb)、[画舫](models/canal-boat.glb)、[民居样例](models/waterfront-house.glb)。GLB 内含顶点色、普通表面和灯光分组，网页的环境灯、镜面倒影和动态效果由渲染器生成。

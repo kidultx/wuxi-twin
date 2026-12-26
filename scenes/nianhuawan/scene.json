@@ -1,0 +1,28 @@
+{
+  "id": "nianhuawan",
+  "order": 6,
+  "name": "拈花湾",
+  "en": "Nianhua Bay",
+  "district": "滨湖区",
+  "theme": "唐风小镇",
+  "intro": "穿过香月花街，抬头看五重檐逐层亮起。越过瓦顶，五灯湖上的莲灯随水波轻晃。",
+  "cover": "assets/view0.webp",
+  "symbol": "assets/marker.svg",
+  "anchor": [120.06906, 31.41956],
+  "origin": [120.06906, 31.41956],
+  "zBearing": 200,
+  "metresPerDegree": [95085, 110875],
+  "datum": "湖面 Y=0，拈花塔广场 Y=1.3 米",
+  "features": ["五重塔亮灯", "花街巡游", "莲灯喷泉"],
+  "sources": [
+    "https://www.ctnews.com.cn/xczm/content/2024-06/25/content_161716.html",
+    "https://gs.ctrip.com/html5/you/travels/10/4092846.html",
+    "https://www.cice.org.cn/pubinfo/2024/03/27/500005002038005002/ff6c302ae38a4c5d88a02bf2a9353ecd.html",
+    "https://jiangsu.sina.cn/zmt/2019-12-31/zimeiti-iihnzahk1123147.d.html",
+    "https://m.wx.bendibao.com/tour/71942.shtm",
+    "https://www.openstreetmap.org/copyright",
+    "https://registry.opendata.aws/terrain-tiles/"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 灯光模拟"
+}

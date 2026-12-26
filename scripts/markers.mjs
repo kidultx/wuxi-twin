@@ -1,4 +1,5 @@
 // Original miniature landmark drawings for the city map. All units are SVG viewBox units.
+import { landmarks } from './landmarks.mjs'
 import { writeFileSync } from 'node:fs'
 let seed = 1149
 const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
@@ -15,9 +16,11 @@ const oval = (x, y, w, h, c) =>
 const group = (x, y, k, a) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + a + '</g>'
 const mirror = (d) => d + '<g transform="translate(212) scale(-1 1)">' + d + '</g>'
 function tree(x, y, s, pink = false) {
-  const colors = pink
-    ? ['#b15351', '#d87b77', '#ec9894', '#f9b6aa', '#ffe0cc']
-    : ['#254d43', '#28675a', '#488569', '#7d9d68', '#bdbe7b']
+  const colors = Array.isArray(pink)
+    ? pink
+    : pink
+      ? ['#b15351', '#d87b77', '#ec9894', '#f9b6aa', '#ffe0cc']
+      : ['#254d43', '#28675a', '#488569', '#7d9d68', '#bdbe7b']
   const trunk =
     path('M-3 0Q-1-23-5-38L0-29 10-35 2-22 3 0Z', '#594734') +
     path('M1-8 -14-29 M0-10 16-27', 'none', '#584736', 2)
@@ -196,6 +199,10 @@ const drawings = {
     path('M115 117h44l-5 5h-33Z', '#6e4127') +
     path('M123 116Q136 99 151 116Z', '#80442d')
 }
+Object.assign(
+  drawings,
+  landmarks({ ink, ivory, gold, path, row, oval, group, mirror, tree, water, roof, houses, n })
+)
 for (const [id, body] of Object.entries(drawings))
   writeFileSync(
     'scenes/' + id + '/assets/marker.svg',

@@ -416,7 +416,7 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
   function draw(cam, target, radius, t, force = false) {
     uniforms.clockT.value = t
     const range = radius < 70 ? 104 : radius < 200 ? 295 : radius < 530 ? 752 : 1350
-    if (dirty || range !== uniforms.shadowRange.value || target.distanceTo(prev) > range * 0.21) {
+    if (force || dirty || range !== uniforms.shadowRange.value || target.distanceTo(prev) > range * 0.21) {
       dirty = false
       prev.copy(target)
       uniforms.shadowRange.value = range

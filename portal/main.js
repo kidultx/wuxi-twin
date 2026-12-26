@@ -12,7 +12,7 @@ for (const b of document.querySelectorAll('[data-icon]')) {
 const pins = scenes.map(({ name, symbol, theme, cover, district }, i) => {
   const b = document.createElement('button')
   b.className = 'pin'
-  b.innerHTML = '<img alt=""><i></i><span></span>'
+  b.innerHTML = '<i></i><div class="art"><img draggable="false" alt=""><span></span></div>'
   b.querySelector('span').textContent = name
   b.querySelector('img').src = symbol
   b.setAttribute('aria-label', name)
@@ -39,6 +39,7 @@ function choose(i, hash = true) {
   current = (i + count) % count
   const s = scenes[current]
   $('h2').textContent = s.name
+  $('h2').style.setProperty('--letters', Array.from(s.name).length)
   $('.english').textContent = s.en
   $('#copy').textContent = s.intro
   $('#district').textContent = s.district + ' · ' + s.theme
@@ -61,6 +62,7 @@ function choose(i, hash = true) {
   $('#download').download = '无锡漫游-' + s.name + '.html'
   pins.forEach((p, j) => {
     p.setAttribute('aria-pressed', j === current)
+    $('#items').children[j].setAttribute('aria-pressed', j === current)
     p.title = j === current ? '进入' + s.name : '选择' + scenes[j].name
   })
   map.reveal(current)
@@ -85,7 +87,10 @@ sync()
 addEventListener('hashchange', sync)
 $('#next').onclick = () => choose(current + 1)
 $('#prev').onclick = () => choose(current - 1)
-$('#catalog').onclick = () => $('#list').showModal()
+$('#catalog').onclick = () => {
+  $('#list').showModal()
+  $('#items').children[current].focus()
+}
 $('#about').onclick = () => $('#info').showModal()
 for (const d of document.querySelectorAll('dialog')) {
   d.querySelector('.close').onclick = () => d.close()
@@ -96,7 +101,8 @@ for (const d of document.querySelectorAll('dialog')) {
   }
 }
 addEventListener('keydown', (e) => {
-  if ($('dialog[open]')) return
+  if ($('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home') e.preventDefault()
   if (e.key === 'ArrowRight') choose(current + 1)
   if (e.key === 'ArrowLeft') choose(current - 1)
   if (e.key === 'Home') $('#reset').click()
