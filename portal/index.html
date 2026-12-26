@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4e9" />
+    <meta
+      name="description"
+      content="无锡漫游是一张可离线探索的无锡景区三维地图。去鼋头渚赏樱，在清名桥乘船，登临灵山大佛。"
+    />
+    <title>无锡漫游 · Wuxi Twin</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="map" aria-label="无锡景区地图">
+        <canvas id="land" aria-label="拖动地图，滚轮或双指捏合缩放"></canvas>
+        <div id="markers"></div>
+        <div id="scale"><span></span><i></i></div>
+        <small id="credit"
+          >©
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >OpenStreetMap contributors</a
+          >
+          · Mapzen</small
+        >
+        <div id="tools">
+          <button id="reset" title="恢复全图" aria-label="恢复全图">
+            <svg viewBox="0 0 50 62" class="compass" aria-hidden="true">
+              <text
+                x="25"
+                y="11"
+                font-family="Georgia"
+                font-size="12"
+                text-anchor="middle"
+                fill="currentColor"
+              >
+                N
+              </text>
+              <circle cx="25" cy="37" r="18" stroke="currentColor" stroke-opacity=".4" fill="none" />
+              <path d="M5 37H45M12 24l26 26m0-26L12 50" stroke="currentColor" opacity=".28" />
+              <path fill="#c14b36" d="M25 14l-6 23 6-3 6 3z" />
+              <path fill="currentColor" d="M25 59l-6-21 6-3 6 3z" />
+            </svg>
+          </button>
+          <div>
+            <button id="in" data-icon="plus" title="放大地图"></button>
+            <button id="out" data-icon="minus" title="缩小地图"></button>
+          </div>
+          <button id="locate" title="定位当前景区">
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="7.5" />
+              <circle cx="12" cy="12" r="2.75" fill="currentColor" stroke="none" />
+              <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <header>
+        <div class="brand">
+          <h1>无锡漫游</h1>
+          <b>太湖</b>
+        </div>
+        <div class="tagline"><span>WUXI TWIN</span><i></i>景区数字孪生地图</div>
+      </header>
+      <nav>
+        <button id="catalog" data-icon="map" title="景区目录">景区目录</button>
+        <button id="about" data-icon="info" title="关于无锡漫游"></button>
+      </nav>
+      <article aria-label="景区介绍">
+        <div class="card">
+          <div class="browse">
+            <div class="number"><strong></strong><i></i><span></span></div>
+            <div>
+              <button id="prev" data-icon="go" title="上一个景区"></button
+              ><button id="next" data-icon="go" title="下一个景区"></button>
+            </div>
+          </div>
+          <a id="picture"><img alt="" /></a>
+          <div class="intro" aria-live="polite">
+            <div class="place">
+              <h2></h2>
+              <span id="district"></span>
+            </div>
+            <div class="english"></div>
+            <p id="copy"></p>
+          </div>
+          <div class="actions">
+            <a id="enter"
+              >进入三维景区<svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></svg
+            ></a>
+            <a id="download" title="下载单景离线网页" aria-label="下载单景离线网页"
+              ><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5h16v-5" /></svg
+            ></a>
+          </div>
+        </div>
+      </article>
+      <dialog id="list" aria-label="景区目录">
+        <button class="close" title="关闭" data-icon="x"></button>
+        <h3>景区目录</h3>
+        <div id="items"></div>
+      </dialog>
+      <dialog id="info" aria-label="关于无锡漫游">
+        <button class="close" title="关闭" data-icon="x"></button>
+        <h3>关于无锡漫游</h3>
+        <p>
+          这是一张开源的无锡三维景区地图。选择手绘地标，再点「进入三维景区」。左右方向键可切换目的地，点击指北针恢复全图。下载按钮可保存当前景区的独立网页。
+        </p>
+        <p>
+          首页采用 WGS 84
+          经纬度，景区按局部米制坐标近似重建。季节、光照、水面和船位均为模拟。地图已概化，仅供游览展示。
+        </p>
+        <div id="meta"></div>
+        <p class="fine">
+          地图数据 ©
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >OpenStreetMap contributors</a
+          >（ODbL 1.0），由 Geofabrik 提供江苏省摘录。<span id="date"></span> 地形来自
+          <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener"
+            >Mapzen Terrain Tiles</a
+          >、USGS SRTM / GMTED2010 和 NOAA ETOPO1。题字使用 Ma Shan Zheng 字体（OFL 1.1）。
+        </p>
+      </dialog>
+    </main>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

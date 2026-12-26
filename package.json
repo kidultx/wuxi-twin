@@ -1,0 +1,24 @@
+{
+  "name": "wuxi-twin",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "capture": "cd scenes/qingmingqiao && node tools/capture.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "start": "npm run build && node scripts/serve.mjs",
+    "models": "node scripts/models.mjs",
+    "markers": "node scripts/markers.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "^1.62.1",
+    "sharp": "^0.35.6"
+  },
+  "license": "MIT",
+  "description": "无锡漫游 · 可离线运行的无锡景区三维地图"
+}

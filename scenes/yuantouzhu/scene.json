@@ -1,0 +1,33 @@
+{
+  "id": "yuantouzhu",
+  "order": 1,
+  "name": "鼋头渚",
+  "en": "Yuantouzhu",
+  "district": "滨湖区",
+  "theme": "太湖山水",
+  "intro": "从长春桥下的一弯春水出发，穿过樱花谷，乘游船远望太湖仙岛。",
+  "cover": "assets/scene0.webp",
+  "anchor": [
+    120.21178,
+    31.52857
+  ],
+  "origin": [
+    120.22,
+    31.52
+  ],
+  "zBearing": 180,
+  "datum": "模型湖面",
+  "features": [
+    "四季切换",
+    "太湖游船",
+    "地表测距"
+  ],
+  "sources": [
+    "https://www.openstreetmap.org/copyright",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://daj.wuxi.gov.cn/doc/2013/01/22/2426756.shtml"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 模拟运行",
+  "symbol": "assets/marker.svg"
+}

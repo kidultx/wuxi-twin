@@ -1,0 +1,30 @@
+{
+  "id": "demo",
+  "order": 100,
+  "name": "亭台示例",
+  "en": "Pavilion Demo",
+  "district": "示例",
+  "theme": "虚拟景点",
+  "intro": "这是用于开发测试的模型。地图锚点为示例坐标，请在正式接入前替换。",
+  "cover": "example.svg",
+  "symbol": "example.svg",
+  "entry": "dist/index.html",
+  "anchor": [
+    120.135,
+    31.572
+  ],
+  "origin": [
+    120.135,
+    31.572
+  ],
+  "zBearing": 180,
+  "datum": "示例地面",
+  "status": "示例坐标 · 无实测数据",
+  "features": [
+    "环绕观察",
+    "自由缩放"
+  ],
+  "sources": [
+    "自绘模型，无外部数据"
+  ]
+}

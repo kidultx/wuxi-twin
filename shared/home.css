@@ -1,0 +1,45 @@
+header #atlas-home:not([hidden]) {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 15px);
+  border-radius: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    500 13px/1.1 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid #ffffff50;
+  color: white;
+  pointer-events: auto;
+  padding: 9px 15px 9px 11px;
+  background: #13273588;
+  backdrop-filter: blur(14px);
+  text-shadow: 0 1px 3px #05142540;
+}
+header #atlas-home svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 16px;
+  height: 16px;
+}
+header #atlas-home:hover {
+  background: #14383dbb;
+}
+:is(.immersive, .clean) header #atlas-home {
+  visibility: hidden;
+}
+@media (max-width: 740px), (max-height: 550px) {
+  header #atlas-home:not([hidden]) {
+    top: calc(100% + 8px);
+    font-size: 12px;
+    padding: 7px 11px 7px 8px;
+    gap: 5px;
+  }
+}

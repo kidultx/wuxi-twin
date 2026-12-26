@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a241f">
+<meta name="description" content="环绕无锡灵山大佛的交互式三维全景。近看手印与莲座，沿登云道仰望，越过山脊俯瞰灵山胜境。">
+<title>灵山大佛 · 无锡全景数字孪生</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lotus" viewBox="0 0 64 60">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11.4 32.5A21.3 21.3 0 1 1 52.6 32.5" stroke-width="1.25"/>
+      <path d="M16 27a16 16 0 1 1 32 0" stroke-width=".75" opacity=".62"/>
+      <path d="M32 16c-13.8 14.2-10.8 25.2 0 33 10.8-7.8 13.8-18.8 0-33Z" stroke-width="1.7"/>
+      <path d="M32 49C16 48 11 35.7 13 23.2c3.5 1.1 6 2.5 8.3 4.2M32 49C48 48 53 35.7 51 23.2c-3.5 1.1-6 2.5-8.3 4.2M32 49C18 55 6.3 46.6 2 33c3.6-.2 7.1.2 11.6 1.7M32 49c14 6 25.7-2.4 30-16-3.6-.2-7.1.2-11.6 1.7" stroke-width="1.6"/>
+      <path d="M12.5 52c5.2 3.3 12 4.4 19.5-.1 7.5 4.5 14.3 3.4 19.5.1M29.2 56.4l2.8-1.7 2.8 1.7L32 58.1Z"/>
+      <path d="M32 19v25" opacity=".72" stroke-width=".85"/>
+    </g>
+  </symbol>
+  <symbol id="dawn" viewBox="0 0 24 24"><path d="M3 17h18M6 20h12M7 14a5 5 0 0 1 10 0M4 14H2m20 0h-2M6 9 4.5 7.5M18 9l1.5-1.5M12 6V1.5M9.7 4 12 1.5 14.3 4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></symbol>
+  <symbol id="dusk" viewBox="0 0 24 24"><path d="M2 17h20M5 20h14M7 14a5 5 0 0 1 10 0M4 14H2m20 0h-2M6 9 4.5 7.5M18 9l1.5-1.5M12 1.5V6M9.7 3.6 12 6l2.3-2.4"/></symbol>
+  <symbol id="about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1m-1-9v.6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M2.5 11 12 3l9.5 8M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M9 6.6 18 12l-9 5.4Z" fill="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 7v10m6-10v10" stroke-width="2.8"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+  <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9.5 5.1Q16 3 22 12a21 21 0 0 1-3.1 3.9M5.1 8.1A22 22 0 0 0 2 12q6.9 10.4 14.6 6.1M10 10a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6-14 14zM5 13l2.3 2.3m.8-5.4 1.5 1.5m1.6-4.6 2.3 2.3m.6-5.2 1.5 1.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+
+<main id="explorer" aria-label="无锡灵山大佛三维全景">
+  <img id="poster" alt="灵山大佛全景" draggable="false">
+  <canvas aria-label="三维视口。拖动旋转，滚轮缩放，方向键调整视角，空格键切换环绕。" tabindex="0"></canvas>
+  <div class="shade"></div>
+  <div id="points" aria-label="景点标注"></div>
+  <div id="measures" aria-live="polite" hidden>
+    <span class="measure mainSize">88 米<small>大佛含莲座</small></span>
+    <span class="measure smallSize">13.5 米<small>基座</small></span>
+    <span class="measure fullSize">101.5 米<small>总高</small></span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" class="mark" viewBox="0 0 64 60"><use href="#lotus"/></svg>
+      <div class="name"><h1>灵山大佛</h1><b>无锡</b></div>
+      <span class="subtitle">全景数字孪生</span>
+    </div>
+    <nav class="toptools" aria-label="场景与信息">
+      <div id="times" role="group" aria-label="模拟光照" class="glass">
+        <button data-time="0" aria-pressed="false"><svg><use href="#dawn"/></svg>晨曦</button>
+        <button data-time="1" aria-pressed="false"><svg><use href="#sun"/></svg>晴昼</button>
+        <button data-time="2" aria-pressed="true"><svg><use href="#dusk"/></svg>夕照</button>
+      </div>
+      <button id="info" class="circle glass" aria-label="景区档案与操作说明" title="景区档案与操作说明"><svg><use href="#about"/></svg></button>
+      <button id="full" class="circle glass" aria-label="全屏观赏" title="全屏观赏"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+
+  <aside id="tools" aria-label="三维视角控制">
+    <button id="compass" class="glass" title="朝向正北" aria-label="朝向正北">
+      <svg id="dial" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="31" fill="none" stroke="#fff" opacity=".63" stroke-width="3" stroke-dasharray=".75 3.3"/>
+        <path d="M0-21 6.6 1H-6.6Z" fill="#ffd991"/><path d="M0-21 6.6 1H0Z" fill="#c89447"/>
+        <path d="M0 21-6.6 1H6.6Z" fill="#f8f9f5"/><path d="M0 21 6.6 1H0Z" fill="#aaa9a2"/>
+        <rect x="-8" y="-38" width="16" height="15" rx="4" fill="#34403d"/><text y="-26" text-anchor="middle" fill="#ffde9e" font-size="13" font-family="Georgia">N</text>
+      </svg>
+    </button>
+    <div id="zoom" role="group" aria-label="缩放" class="glass">
+      <button id="closer" title="放大" aria-label="放大"><svg><use href="#plus"/></svg></button>
+      <button id="further" title="缩小" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+    </div>
+    <button id="reset" class="circle glass" title="回到全景" aria-label="回到全景"><svg><use href="#home"/></svg></button>
+    <button id="clean" class="circle glass" title="隐藏界面" aria-label="隐藏界面"><svg><use href="#hide"/></svg></button>
+  </aside>
+  <button id="restore" class="circle glass" title="显示界面" aria-label="显示界面" hidden><svg><use href="#eye"/></svg></button>
+
+  <footer>
+    <button id="auto" aria-pressed="false" title="空格键切换自动环绕"><span class="orbit"><svg><use href="#play"/></svg></span><span>自动环绕</span></button>
+    <nav id="gallery" aria-label="预设视点"></nav>
+    <div id="layers" role="group" aria-label="场景图层">
+      <button id="tags" aria-pressed="true"><svg><use href="#pin"/></svg>标注</button>
+      <button id="meter" aria-pressed="false"><svg><use href="#ruler"/></svg>测高</button>
+    </div>
+  </footer>
+  <div id="staticTip" hidden>当前浏览器无法启用 WebGL 2，已切换为六视图预览。</div>
+  <div id="notice" role="status"></div>
+  <article id="detail" class="sheet" hidden>
+    <button class="dismiss" aria-label="返回原视角"><svg><use href="#close"/></svg></button>
+    <h2></h2><p></p>
+    <button id="return">返回原视角</button>
+  </article>
+  <dialog id="sheet" class="sheet" aria-labelledby="aboutTitle">
+    <button class="dismiss" aria-label="关闭档案"><svg><use href="#close"/></svg></button>
+    <div class="eyebrow"><svg><use href="#pin"/></svg> 江苏无锡 · 马山</div>
+    <h2 id="aboutTitle">灵山大佛</h2>
+    <p>大佛背依小灵山，面向太湖。沿祥符禅寺后的登云道拾级而上，可以走到这尊青铜释迦牟尼立像的座前。</p>
+    <dl class="facts"><div><dt>含莲座高</dt><dd>88 <span>米</span></dd></div><div><dt>连基座通高</dt><dd>101.5 <span>米</span></dd></div><div><dt>落成年份</dt><dd>1997 <span>年</span></dd></div></dl>
+    <h3>如何游览</h3>
+    <p>拖动旋转，滚轮或双指捏合缩放。右键拖动或按住 Shift 拖动可上下平移。点击标注近看细节，空格键开启或暂停环绕，双击画面回到全景。</p>
+    <h3>关于模型</h3>
+    <p>本场景依据公开尺寸和地形数据进行三维复原，局部地形、造像细节、建筑和植被均为近似表现。测高显示公开标称尺寸，晨昏光影为模拟效果。模型未接入现场扫描或实时监测数据。</p>
+    <details>
+      <summary>数据与素材来源</summary>
+      <div id="credits">
+        <p>造像和布局参考 <a href="https://ydyl.jiangsu.gov.cn/art/2023/4/7/art_76472_10856191.html">江苏省一带一路网</a>、<a href="https://daj.wuxi.gov.cn/doc/2013/01/22/2426754.shtml">无锡市档案史志馆</a>、<a href="https://www.xiangfusi.com/ViewMenu.aspx?MenuID=5">祥符禅寺</a>、<a href="https://wuxi.marathon.org.cn/post-101.html">无锡马拉松</a>、<a href="https://commons.wikimedia.org/wiki/Category:Grand_Buddha_at_Ling_Shan">维基共享资源实景照片</a>。三维造型为本项目程序建模。</p>
+        <p>中心参考坐标 31.43194° N，120.09139° E。地形采样间距约 30 米。方位参考 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>。</p>
+        <p><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles on AWS</a>. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1 courtesy of NOAA National Centers for Environmental Information. 地形数据经重采样和局部调整。</p>
+        <p>天空环境贴图来自 Poly Haven，采用 CC0 许可，均为异地天空素材。<a href="https://polyhaven.com/a/belfast_sunset_puresky">Belfast Sunset</a>、<a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Kloofendal</a>、<a href="https://polyhaven.com/a/kloppenheim_06_puresky">Kloppenheim 06</a>，作者为 Dimitrios Savva、Greg Zaal 和 Jarod Guest。</p>
+        <p>渲染使用 Three.js（MIT）。标题使用 Noto Serif SC 子集（SIL OFL 1.1）。</p>
+      </div>
+    </details>
+  </dialog>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>

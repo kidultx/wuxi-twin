@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163849">
+<meta name="description" content="在太湖的湖山之间，探索无锡鼋头渚。切换季节和光照，从长春桥沿水岸飞往太湖仙岛。">
+<title>无锡鼋头渚 · 数字孪生景区</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="explorer" aria-label="鼋头渚数字孪生景区">
+  <img id="poster" alt="鼋头渚景区视图" draggable="false">
+  <canvas id="lake" tabindex="0" aria-label="三维景区。拖动旋转，滚轮缩放，按住 Shift 拖动平移。"></canvas>
+  <div class="scrim"></div>
+  <div id="points"></div>
+  <svg id="trace" aria-hidden="true"></svg>
+  <header>
+    <div class="brand"><h1>鼋头渚<span>无锡</span></h1><div>太湖风景区<i></i>数字孪生</div></div>
+    <nav class="top" aria-label="场景控制">
+      <div class="glass filters">
+        <button id="season" aria-label="切换季节" data-pop="seasons" aria-expanded="false"></button>
+        <i></i>
+        <button id="light" aria-label="光照时段" data-pop="times" aria-expanded="false"></button>
+        <section id="seasons" class="popup" aria-label="模拟季节" hidden></section>
+        <section id="times" class="popup" aria-label="模拟光照" hidden></section>
+      </div>
+      <div class="rel">
+        <button class="glass round" data-icon="layers" aria-label="场景图层" data-pop="layers" aria-expanded="false"></button>
+        <section id="layers" class="popup" hidden>
+          <h3>场景图层</h3>
+          <label>景点标注<input id="labels" type="checkbox" checked></label>
+          <label>游船航线<input id="routes" type="checkbox"></label>
+          <button id="follow" class="follow" disabled>跟随模拟游船</button>
+          <label>桥上游人<input id="visitor" type="checkbox" checked></label>
+          <label>场景动画<input id="motions" type="checkbox" checked></label>
+        </section>
+      </div>
+      <button id="about" class="glass round" data-icon="info" aria-label="景区资料与操作说明"></button>
+      <button id="full" class="glass round" data-icon="expand" aria-label="全屏浏览"></button>
+    </nav>
+  </header>
+  <aside id="tools" aria-label="三维工具">
+    <button class="glass round" id="north" aria-label="朝向正北">
+      <svg viewBox="-40 -40 80 80" id="dial">
+        <circle r="31.8" stroke="white" stroke-width="3" stroke-dasharray=".84 3.324" fill="none" opacity=".7"/>
+        <g id="needle"><path d="M0-21 6 2 0 0-6 2Z" fill="#ff7166"/><path d="M0-21 6 2 0 0Z" fill="#d9473f"/><path d="M0 22 6 1 0 0-6 1Z" fill="white"/><path d="M0 22 6 1 0 0Z" fill="#b8ced5"/></g>
+        <text id="letter" text-anchor="middle" fill="#fff" font-size="13" font-weight="650">N</text>
+      </svg>
+    </button>
+    <div class="glass zoom">
+      <button id="in" data-icon="plus" aria-label="放大"></button><i></i><button id="out" data-icon="minus" aria-label="缩小"></button>
+    </div>
+    <button class="glass round" id="home" data-icon="home" aria-label="恢复当前视角"></button>
+    <button class="glass round" id="measure" data-icon="ruler" aria-label="地表测距" aria-pressed="false"></button>
+    <button class="glass round" id="hide" data-icon="off" aria-label="隐藏界面"></button>
+  </aside>
+  <footer>
+    <button id="atlas" aria-label="打开景区地图"><canvas id="mini"></canvas><b data-icon="mini"></b></button>
+    <nav id="gallery" aria-label="景区视点"></nav>
+    <button id="tour" class="glass" aria-pressed="false"><b data-icon="play"></b><span>自动巡游</span></button>
+  </footer>
+  <button id="restore" class="glass round" data-icon="eye" aria-label="显示界面" hidden></button>
+  <section id="rule" hidden class="popup">
+    <div><strong>地表测距</strong><button id="undo" data-icon="undo" aria-label="撤销上一点"></button><button id="clear">清空</button><button data-icon="x" id="stop" aria-label="退出测距"></button></div>
+    <output id="length" aria-live="polite"></output>
+    <small>按模型估算平面距离，忽略树木和建筑</small>
+  </section>
+  <section id="card" class="popup" hidden aria-live="polite"></section>
+  <section class="glass" id="tracking" hidden>
+    <output id="sailing"></output><button id="nextBoat">换船</button><button id="leaveBoat" data-icon="x" aria-label="结束跟随"></button>
+  </section>
+  <section id="status" class="glass" hidden></section>
+</main>
+<dialog id="mapWindow">
+  <div class="heading"><h2>景区地图</h2><button data-icon="x" aria-label="关闭地图" data-close></button></div>
+  <div id="mapArea"><canvas id="large"></canvas><div id="dots"></div></div>
+  <div class="legend"><span>当前视点</span><span>模拟游船</span><span>游船航线</span><button id="board" class="follow" disabled>跟随模拟游船</button><small id="coord"></small></div>
+  <div class="sources">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL　地图为景区示意，点选景点切换视角。</div>
+</dialog>
+<dialog id="guide">
+  <div class="heading"><h2>无锡鼋头渚</h2><button data-icon="x" aria-label="关闭说明" data-close></button></div>
+  <p>半岛西端的岩石探入太湖，形似巨鼋昂首。沿长春桥赏樱，登鹿顶山远眺，也可以跟随湖上的游船，去往太湖仙岛。</p>
+  <h3>浏览景区</h3>
+  <dl><dt>环顾与缩放</dt><dd>拖动旋转，滚轮或双指捏合缩放</dd><dt>平移视点</dt><dd>右键、Shift 拖动或双指移动</dd><dt>景点与航线</dt><dd>点击标注查看介绍，在地图中选择景点或跟随模拟游船</dd><dt>地表测距</dt><dd>点击尺子，在地面或水面依次选点</dd><dt>快捷键</dt><dd>空格巡游，Home 复位，Esc 退出工具</dd></dl>
+  <h3>模型与来源</h3>
+  <p>岸线和道路参照开放地图，高程取自历史地形。桥梁、建筑、植被为近似重建，光照、花期和船舶为模拟效果。未连接实时设备，不能用于导航或工程测量。</p>
+  <p class="sources"><a href="https://daj.wuxi.gov.cn/doc/2013/01/22/2426756.shtml" target="_blank" rel="noopener">无锡市档案史志馆</a> · <a href="https://en.ytz.com.cn/jtcx/318.html" target="_blank" rel="noopener">景区游览线路</a><br>
+   © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0<br>
+   <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · SRTM / GMTED2010 · USGS<br>天空影像来自 <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> · CC0　题字采用 Ma Shan Zheng</p>
+</dialog>
+<script>/*APP*/</script>
+</body>
+</html>

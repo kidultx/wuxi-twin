@@ -1,0 +1,33 @@
+{
+  "id": "lingshan",
+  "order": 2,
+  "name": "灵山大佛",
+  "en": "Lingshan Buddha",
+  "district": "滨湖区",
+  "theme": "马山胜境",
+  "intro": "沿登云道拾级而上，近看层叠莲瓣与佛像手印。转到高处，俯瞰灵山中轴。",
+  "cover": "assets/view0.webp",
+  "anchor": [
+    120.09139,
+    31.43194
+  ],
+  "origin": [
+    120.09139,
+    31.43194
+  ],
+  "zBearing": 150,
+  "datum": "三层基座底面",
+  "features": [
+    "高度标注",
+    "环绕观景",
+    "莲座近观"
+  ],
+  "sources": [
+    "https://www.openstreetmap.org/copyright",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://ydyl.jiangsu.gov.cn/art/2023/4/7/art_76472_10856191.html"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 模拟运行",
+  "symbol": "assets/marker.svg"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "qingmingqiao",
+  "order": 3,
+  "name": "清名桥",
+  "en": "Qingming Bridge",
+  "district": "梁溪区",
+  "theme": "南长街",
+  "intro": "沿南长街看粉墙黛瓦，待两岸灯笼亮起，从船头望着石拱与倒影缓缓靠近。",
+  "cover": "assets/view0.webp",
+  "anchor": [
+    120.3130734,
+    31.5578587
+  ],
+  "origin": [
+    120.3130734,
+    31.5578587
+  ],
+  "zBearing": 135.1683,
+  "datum": "模型河面",
+  "features": [
+    "乘船穿桥",
+    "桥上眺望",
+    "灯夜漫游"
+  ],
+  "sources": [
+    "https://www.openstreetmap.org/copyright",
+    "https://daj.wuxi.gov.cn/doc/2013/02/05/2426780.shtml",
+    "https://daj.wuxi.gov.cn/doc/2012/10/15/2426733.shtml"
+  ],
+  "entry": "dist/index.html",
+  "status": "近似重建 · 模拟运行",
+  "symbol": "assets/marker.svg"
+}

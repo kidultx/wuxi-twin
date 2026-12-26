@@ -1,0 +1,23 @@
+无锡灵山大佛周边地形 · 高程数据说明
+
+文件 dem.bin，覆盖 24 × 24 km。无文件头，801 行 × 801 列，带符号 16 位小端整数，单位为米，逐行排列，1,283,202 字节。北边在首行，东向右。中心索引为 [400,400]，格距 30 m。东偏 x 米、南偏 z 米时，行列分别为 400 + z/30 与 400 + x/30。中心固定为 31.43194° N、120.09139° E（WGS 84），来源为公开地标坐标 31°25′55″ N、120°05′29″ E 的十进制度近似值。它与独立地图标注相差约 17 m，少于一格，不能用作控制点。
+https://commons.wikimedia.org/wiki/Category:Grand_Buddha_at_Ling_Shan
+https://www.openstreetmap.org/node/606957371
+
+地形署名
+Mapzen Terrain Tiles on AWS. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and Atmospheric Administration, National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce. Terrain Tiles was accessed on 2026-12-25 from https://registry.opendata.aws/terrain-tiles/.
+数据与署名说明
+https://github.com/tilezen/joerd/blob/master/docs/data-sources.md
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/6828/3341.png
+
+取样与校核
+下载 Mapzen Terrarium z=13 的 42 张 PNG（x 6825–6831、y 3339–3344）。响应头标示来源以 SRTM N31E119、N31E120 为主，部分瓦片还包含 GMTED2010 和 ETOPO1。按红色值 × 256 + 绿色值 + 蓝色值 / 256 − 32768 解码。自 WGS 84 椭球上中心切平面按正东、正北方向每 30 m 设点，转换至经纬度后按 Web Mercator 瓦片像元中心双线性插值，四舍五入至整米。边界深水区有无效负高程，本可视化将所有负值裁到该数据源湖面值 0 m，合计 10,764 格。范围 0–257 m，相邻格最大高差 32 m。大面积连续湖区为 0 m，不能据此推断实时水位或精确岸线。
+中心点 66 m。正北 90、180、300、450、600 m 处分别为 89、101、122、158、113 m，正南 30、60、90、120、180 m 处分别为 67、59、45、35、32 m。原始资料为历史区域地形，近景可有林冠、建筑和插值误差，适合表现山势，不适用于施工测量、导航或判断当前水情。重采样和裁切由本项目完成，数据提供方未审核或背书。
+SHA-256  186464ffa9549e4b6b950db28d3e34bc7c082a7c5e1e7972973d2ef2c0216d9e
+
+景区方位交叉核对（并未写入高程文件）
+按 OpenStreetMap 登云道两侧台阶的端点连线估算，朝向约为南偏东 30°。台阶在正轴上约距大佛 58–163 m。此估算只供放置概略景物。用到这类方位资料时可注明 © OpenStreetMap contributors，地图数据依 ODbL 提供。
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/way/708421466
+https://www.openstreetmap.org/way/1359777225

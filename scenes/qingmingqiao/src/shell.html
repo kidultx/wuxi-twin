@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#202c42" />
+    <title>南长街 · 清名桥｜无锡漫游</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main>
+      <img id="poster" alt="清名桥三维场景预览" />
+      <canvas
+        tabindex="0"
+        aria-label="清名桥三维场景，可拖动旋转，滚轮缩放，在全景与鸟瞰中按住 Shift 拖动平移"
+      ></canvas>
+      <div class="shade"></div>
+      <header>
+        <div class="brand">
+          <h1>清名桥<b>无锡</b></h1>
+          <small>南长街　·　古运河</small>
+        </div>
+        <nav>
+          <div class="glass interactive" id="modes" aria-label="模拟光照">
+            <button data-icon="sun" title="晴昼">晴昼</button>
+            <button data-icon="set" title="薄暮">薄暮</button>
+            <button data-icon="moon" title="灯夜" aria-pressed="true">灯夜</button>
+          </div>
+          <button class="glass" id="about" title="古桥档案与操作" data-icon="info"></button>
+          <button class="glass" id="full" title="全屏" data-icon="expand"></button>
+        </nav>
+      </header>
+      <aside class="glass">
+        <button class="interactive" title="放大" data-icon="plus" id="plus"></button>
+        <button class="interactive" title="缩小" data-icon="minus" id="minus"></button>
+        <button class="interactive" title="还原推荐视角" data-icon="home" id="home"></button>
+        <button class="interactive" title="暂停动画" data-icon="pause" id="pause"></button>
+        <button title="隐藏界面" data-icon="eye" id="hide"></button>
+      </aside>
+      <button class="glass" id="reveal" title="显示界面" data-icon="off" hidden></button>
+      <button id="marker" title="清名桥档案" class="glass interactive" data-icon="arch" hidden>清名桥</button>
+      <div id="state" role="status">正在载入古运河…</div>
+      <footer>
+        <button class="glass interactive" id="board" data-icon="boat">乘船穿桥</button>
+        <div id="views" class="glass" aria-label="推荐视角"></div>
+        <div class="glass" id="voyage" hidden>
+          <button id="playing" data-icon="pause" title="暂停航程"></button>
+          <div>
+            <label for="position"><span id="route">模拟游船</span> <span id="elapsed"></span></label
+            ><input id="position" type="range" min="0" max="36" step="0.05" value="0" aria-label="航程进度" />
+          </div>
+          <button id="exit" data-icon="x" title="下船"></button>
+        </div>
+      </footer>
+      <dialog aria-labelledby="record">
+        <button id="close" data-icon="x" title="关闭"></button>
+        <small>无锡漫游　 / 　古运河</small>
+        <h2 id="record">清名桥</h2>
+        <p>
+          明万历年间，秦氏兄弟捐资造桥，各取名字中的一字，合称「清宁桥」。到清道光年间，因避讳改称清名桥。站在桥上向东南望去，能看到伯渎港汇入古运河。
+        </p>
+        <dl>
+          <div>
+            <dt>桥长</dt>
+            <dd>43.2 m</dd>
+          </div>
+          <div>
+            <dt>桥宽</dt>
+            <dd>5.5 m</dd>
+          </div>
+          <div>
+            <dt>桥高</dt>
+            <dd>8.5 m</dd>
+          </div>
+          <div>
+            <dt>拱跨</dt>
+            <dd>13.1 m</dd>
+          </div>
+        </dl>
+        <p>
+          拖动旋转，滚轮或双指捏合缩放，在全景与鸟瞰中按住 Shift
+          拖动平移。双击回到推荐视角。点击「乘船穿桥」从船头看两岸。选「南长街」可沿街步行。拖动进度条可跳转，按
+          Esc 返回。
+        </p>
+        <hr />
+        <p class="source">
+          桥体按<a href="https://daj.wuxi.gov.cn/doc/2013/02/05/2426780.shtml" target="_blank" rel="noopener"
+            >无锡市档案史志馆</a
+          >记载的尺寸近似建模。桥位与岸线取自
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >© OpenStreetMap contributors</a
+          >（ODbL）。民居、街巷、水位、灯光与航程为模拟，未接入实时数据。
+        </p>
+      </dialog>
+    </main>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
