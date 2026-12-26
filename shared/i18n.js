@@ -7,6 +7,8 @@ const COMMON = {
   梁溪区: 'Liangxi District',
   景区数字孪生地图: 'Digital twin map of Wuxi attractions',
   数字孪生景区: 'Digital twin scene',
+  进入: 'Enter ', 选择: 'Select ', 查看: 'View ', 打开: 'Open ', 退出: 'Exit ',
+  太湖山水: 'Taihu landscapes', 马山胜境: 'Mashan scenic area',
   景区目录: 'Attractions',
   关于无锡漫游: 'About Wuxi Twin',
   进入三维景区: 'Enter 3D scene',
@@ -284,9 +286,11 @@ export function createLanguageToggle({ sceneId = 'portal', info, config, scenes 
     for (const attr of ['title', 'aria-label', 'alt', 'placeholder', 'content']) {
       if (!element.hasAttribute(attr)) continue
       const current = element.getAttribute(attr)
-      const source = saved[attr] || reverse[current] || current
+      const previous = saved[attr]
+      const source = previous && current === translateValue(previous) ? previous : reverse[current] || current
       saved[attr] = source
-      element.setAttribute(attr, translateValue(source))
+      const translated = translateValue(source)
+      if (current !== translated) element.setAttribute(attr, translated)
     }
     attrSources.set(element, saved)
   }
@@ -309,18 +313,29 @@ export function createLanguageToggle({ sceneId = 'portal', info, config, scenes 
   }
   const observer = new MutationObserver((records) => {
     if (language !== 'en') return
-    for (const record of records) for (const node of record.addedNodes) {
-      if (node.nodeType === Node.TEXT_NODE) translateText(node)
-      else if (node.nodeType === Node.ELEMENT_NODE) {
-        translateText(node.firstChild)
-        translateAttributes(node)
-        for (const child of node.querySelectorAll('*')) translateAttributes(child)
-        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
-        while (walker.nextNode()) translateText(walker.currentNode)
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        translateAttributes(record.target)
+        continue
+      }
+      for (const node of record.addedNodes) {
+        if (node.nodeType === Node.TEXT_NODE) translateText(node)
+        else if (node.nodeType === Node.ELEMENT_NODE) {
+          translateText(node.firstChild)
+          translateAttributes(node)
+          for (const child of node.querySelectorAll('*')) translateAttributes(child)
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+          while (walker.nextNode()) translateText(walker.currentNode)
+        }
       }
     }
   })
-  observer.observe(root, { childList: true, subtree: true })
+  observer.observe(root, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['title', 'aria-label', 'alt', 'placeholder', 'content']
+  })
   apply()
   return { get language() { return language }, apply }
 }
