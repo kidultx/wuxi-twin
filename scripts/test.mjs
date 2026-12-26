@@ -12,7 +12,7 @@ const url = pathToFileURL('dist/index.html').href
 const scenes = discover()
 const shared = (id) => existsSync(scenePath(id, 'src/config.js'))
 console.log((await checkModels(scenes)).length, 'GLB files validated')
-const temp = mkdtempSync(join(tmpdir(), 'wx-twin-downloads-'))
+const temp = mkdtempSync(join(tmpdir(), 'wuxi-twin-downloads-'))
 const browser = await chromium.launch({
   channel: process.env.BROWSER || 'chrome',
   args: ['--enable-unsafe-swiftshader']

@@ -1,19 +1,21 @@
 # 无锡漫游 · Wuxi Twin
 
+**[打开在线地图](https://kidultx.github.io/wuxi-twin/)**　·　[离线游览](#离线游览)　·　[从源码运行](#从源码运行)　·　[添加景区](CONTRIBUTING.md)
+
 从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接六处三维景区。所有模型、地图、字体和纹理随网页加载，解压后就能离线使用。
 
-![六景总图，选中鼋头渚](docs/atlas.jpg)
+[![六景总图，点击打开无锡漫游](docs/atlas.jpg)](https://kidultx.github.io/wuxi-twin/)
 
 ## 先去哪里
 
-| 景区 | 推荐体验 | 单体模型 |
+| 景区说明 | 在线体验 | 单体模型 |
 | --- | --- | --- |
-| [鼋头渚](scenes/yuantouzhu/README.md) | 在长春桥切换四季，跟随游船驶向太湖仙岛，试用地表测距 | [桥、楼、船等 8 件](scenes/yuantouzhu/models/) |
-| [灵山大佛](scenes/lingshan/README.md) | 沿中轴走近大佛，切换标高，查看莲座和手印 | [佛身、莲座与基座](scenes/lingshan/models/lingshan.glb) |
-| [南长街 · 清名桥](scenes/qingmingqiao/README.md) | 乘画舫穿过桥洞，或沿灯笼下的河街步行 | [石拱桥、画舫和民居](scenes/qingmingqiao/models/) |
-| [寄畅园](scenes/jichang-garden/README.md) | 从七星桥穿过月洞门，在「知鱼槛」轻点水面，看锦鲤游开 | [两座水榭、七星桥和龙光塔](scenes/jichang-garden/models/) |
-| [蠡湖摩天轮](scenes/lihu-wheel/README.md) | 进入 01 号舱，打开定位图，随转轮上升、远眺蠡湖大桥 | [太湖之星与 64 个活动座舱](scenes/lihu-wheel/models/star-of-taihu.glb) |
-| [拈花湾](scenes/nianhuawan/README.md) | 沿香月花街看拈花塔逐层点亮，越过屋脊抵达五灯湖 | [拈花塔](scenes/nianhuawan/models/nianhua-pagoda.glb) |
+| [鼋头渚](scenes/yuantouzhu/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/yuantouzhu/index.html) · 在长春桥切换四季，跟随游船驶向太湖仙岛，试用地表测距 | [桥、楼、船等 8 件](scenes/yuantouzhu/models/) |
+| [灵山大佛](scenes/lingshan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lingshan/index.html) · 沿中轴走近大佛，切换标高，查看莲座和手印 | [佛身、莲座与基座](scenes/lingshan/models/lingshan.glb) |
+| [南长街 · 清名桥](scenes/qingmingqiao/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/qingmingqiao/index.html) · 乘画舫穿过桥洞，或沿灯笼下的河街步行 | [石拱桥、画舫和民居](scenes/qingmingqiao/models/) |
+| [寄畅园](scenes/jichang-garden/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/jichang-garden/index.html) · 从七星桥穿过月洞门，在「知鱼槛」轻点水面，看锦鲤游开 | [两座水榭、七星桥和龙光塔](scenes/jichang-garden/models/) |
+| [蠡湖摩天轮](scenes/lihu-wheel/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lihu-wheel/index.html) · 进入 01 号舱，打开定位图，随转轮上升、远眺蠡湖大桥 | [太湖之星与 64 个活动座舱](scenes/lihu-wheel/models/star-of-taihu.glb) |
+| [拈花湾](scenes/nianhuawan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nianhuawan/index.html) · 沿香月花街看拈花塔逐层点亮，越过屋脊抵达五灯湖 | [拈花塔](scenes/nianhuawan/models/nianhua-pagoda.glb) |
 
 | [寄畅园](scenes/jichang-garden/assets/view0.webp) | [蠡湖摩天轮](scenes/lihu-wheel/assets/view0.webp) | [拈花湾](scenes/nianhuawan/assets/view0.webp) |
 | --- | --- | --- |
@@ -33,9 +35,11 @@
 
 ## 从源码运行
 
-推荐 Node.js 22 或 24。在项目根目录运行下列命令。
+推荐 Node.js 22 或 24。
 
 ```sh
+git clone https://github.com/kidultx/wuxi-twin.git
+cd wuxi-twin
 npm ci
 npm run build
 ```

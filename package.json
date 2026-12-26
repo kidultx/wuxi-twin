@@ -1,7 +1,12 @@
 {
-  "name": "wx-twin",
+  "name": "wuxi-twin",
   "version": "0.3.0",
   "private": true,
+  "homepage": "https://kidultx.github.io/wuxi-twin/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kidultx/wuxi-twin.git"
+  },
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

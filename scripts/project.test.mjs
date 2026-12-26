@@ -56,7 +56,7 @@ test('A rotated street grid reports geographic north and east', () => {
 })
 
 test('A failed build leaves the preceding distribution intact', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'wx-twin-test-'))
+  const dir = mkdtempSync(join(tmpdir(), 'wuxi-twin-test-'))
   try {
     const dest = join(dir, 'dist')
     await writeDistribution(dest, (p) => writeFileSync(join(p, 'index.html'), 'first'))

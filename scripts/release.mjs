@@ -23,7 +23,7 @@ const archive = (name, folder, files) => {
   const decoded = unzipSync(bytes)
   assert.equal(Object.keys(entries).length, Object.keys(decoded).length)
   for (const [path, data] of Object.entries(entries)) assert(Buffer.from(decoded[path]).equals(data), path)
-  const file = 'wx-twin-' + name + '.zip'
+  const file = 'wuxi-twin-' + name + '.zip'
   const target = join(out, file)
   writeFileSync(target + '.tmp', bytes)
   renameSync(target + '.tmp', target)
@@ -48,7 +48,7 @@ if (existsSync('.git')) {
   }
   for (const { id } of scenes)
     assert(sourceFiles['scenes/' + id + '/scene.json'], 'Track the files for ' + id + ' before release')
-  archive('source', 'wx-twin', sourceFiles)
+  archive('source', 'wuxi-twin', sourceFiles)
 } else {
   console.log('No project Git index. Creating the offline and model packages only.')
 }
@@ -89,7 +89,7 @@ for (const path of [
   if (existsSync(path)) offline['data/' + path] = readFileSync(path)
 for (const { id } of scenes)
   offline['data/scenes/' + id + '/scene.json'] = readFileSync('scenes/' + id + '/scene.json')
-archive('offline', 'wx-twin-offline', offline)
+archive('offline', 'wuxi-twin-offline', offline)
 
 const models = { ...common }
 const records = await checkModels(scenes)
@@ -150,5 +150,5 @@ models['README.md'] = [
   '原创参数模型采用 MIT 许可。详见 LICENSE 和 CREDITS.md。catalog.json 提供尺寸、三角面数和动画信息。',
   ''
 ].join('\n')
-archive('models', 'wx-twin-models', models)
+archive('models', 'wuxi-twin-models', models)
 writeFileSync(join(out, 'SHA256SUMS'), hashes.join('\n') + '\n')
