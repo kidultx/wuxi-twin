@@ -58,6 +58,14 @@ npm run build
 
 截图和端到端测试默认使用本机 Google Chrome。也可以执行 `npx playwright install chromium` 并设置 `BROWSER=chromium`。使用 `CHECK=./test-results npm test` 可保留检查图。单景的个别导出脚本详见各自的 README。
 
+## 部署到 GitHub Pages
+
+本项目把源码保存在 `main`，将网页发布到 `gh-pages` 分支。要部署到自己的仓库，先确认 `git remote -v` 中的 `origin` 指向你的仓库，并按上面的步骤安装依赖。
+
+1. 运行 `npm run deploy`。脚本重新构建，把首页、各景区网页、许可和 `.nojekyll` 推送到 `origin/gh-pages`，不切换当前分支。
+2. 首次发布时，在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，指定 **gh-pages** 和 **/(root)**，保存后等待页面显示站点地址。
+3. 后续更新时，单独推送源码，再运行 `npm run deploy`。如果网页内容相同，脚本会跳过发布。
+
 ## 项目结构
 
 ```text

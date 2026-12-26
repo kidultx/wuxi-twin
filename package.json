@@ -16,6 +16,7 @@
     "models": "node scripts/models.mjs",
     "markers": "node scripts/markers.mjs",
     "release": "npm run build && node scripts/release.mjs",
+    "deploy": "npm run build && node scripts/publish-pages.mjs",
     "test:tours": "npm run build && node scripts/test-tours.mjs"
   },
   "dependencies": {
