@@ -56,7 +56,10 @@ export function layout(points, width, height, obstacles, scale) {
       // side of its dot if keeping it above would cover another name or pin.
       let cost = extra + dx * dx * 2.4 + Math.abs(dx) * 0.23 + Math.abs(dy) * 0.87 + Math.abs(y - t) / h
       for (const busy of obstacles) cost += overlap(box, busy, 6) * 1.25
-      for (const dot of dots) cost += overlap(box, dot, 0.5) * 0.24
+      for (const dot of dots) {
+        const hit = overlap(box, dot, 0.5)
+        if (hit) cost += 10000 + hit * 20
+      }
       candidates.push({ ...box, cost, id: p.id, x: p.x, y: p.y })
     }
     const next = []
@@ -73,7 +76,7 @@ export function layout(points, width, height, obstacles, scale) {
     }
     next.sort((a, b) => a.cost - b.cost)
     beam = next
-      .slice(0, allowed.length > 10 ? 7 : 24)
+      .slice(0, allowed.length > 10 ? 64 : 32)
       .map(({ cost, item, choice }) => ({ cost, list: [...item.list, choice] }))
   }
   return { size, type, labelH, boxes: beam[0].list }

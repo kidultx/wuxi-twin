@@ -2,9 +2,9 @@
 
 **[打开在线地图](https://kidultx.github.io/wuxi-twin/)**　·　[离线游览](#离线游览)　·　[从源码运行](#从源码运行)　·　[添加景区](CONTRIBUTING.md)
 
-从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接六处三维景区。所有模型、地图、字体和纹理随网页加载，解压后就能离线使用。
+从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接十处三维景区。所有模型、地图、字体和纹理随网页加载，解压后就能离线使用。
 
-[![六景总图，点击打开无锡漫游](docs/atlas.jpg)](https://kidultx.github.io/wuxi-twin/)
+[![十景总图，点击打开无锡漫游](docs/atlas.jpg)](https://kidultx.github.io/wuxi-twin/)
 
 ## 先去哪里
 
@@ -16,6 +16,10 @@
 | [寄畅园](scenes/jichang-garden/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/jichang-garden/index.html) · 从七星桥穿过月洞门，在「知鱼槛」轻点水面，看锦鲤游开 | [两座水榭、七星桥和龙光塔](scenes/jichang-garden/models/) |
 | [蠡湖摩天轮](scenes/lihu-wheel/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lihu-wheel/index.html) · 进入 01 号舱，打开定位图，随转轮上升、远眺蠡湖大桥 | [太湖之星与 64 个活动座舱](scenes/lihu-wheel/models/star-of-taihu.glb) |
 | [拈花湾](scenes/nianhuawan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nianhuawan/index.html) · 沿香月花街看拈花塔逐层点亮，越过屋脊抵达五灯湖 | [拈花塔](scenes/nianhuawan/models/nianhua-pagoda.glb) |
+| [惠山古镇](scenes/huishan-ancient-town/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan-ancient-town/index.html) · 穿过横街、祠堂群与龙光塔借景，查看古镇街巷的程序化重建 | [程序参数场景](scenes/huishan-ancient-town/) |
+| [惠山](scenes/huishan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan/index.html) · 沿山林泉脉登高，观察惠山主峰、二泉与山径视点 | [程序参数场景](scenes/huishan/) |
+| [南长街](scenes/nanchang-street/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nanchang-street/index.html) · 顺着古运河夜游，在河街、拱桥与灯火之间切换视点 | [程序参数场景](scenes/nanchang-street/) |
+| [雪浪山](scenes/xuelang-mountain/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/xuelang-mountain/index.html) · 登上雪浪山花海茶园，查看山坡梯田与太湖方向的观景点 | [程序参数场景](scenes/xuelang-mountain/) |
 
 | [寄畅园](scenes/jichang-garden/assets/view0.webp) | [蠡湖摩天轮](scenes/lihu-wheel/assets/view0.webp) | [拈花湾](scenes/nianhuawan/assets/view0.webp) |
 | --- | --- | --- |
@@ -48,12 +52,12 @@ npm run build
 
 | 命令 | 功能 |
 | --- | --- |
-| `npm test` | 重建后检查地理坐标、HTTP 预览、独立模型、离线六景互跳、游线、手机布局、单景下载、无 WebGL 降级，以及寄畅园路径净空与鱼群交互 |
-| `npm run test:tours` | 三条新游线同时按实际播放速度运行，逐站核对进度、舱位高度与重播 |
+| `npm test` | 重建后检查地理坐标、HTTP 预览、独立模型、离线十景互跳、游线、手机布局、单景下载、无 WebGL 降级，以及寄畅园路径净空与鱼群交互 |
+| `npm run test:tours` | 三条共享游线同时按实际播放速度运行，逐站核对进度、舱位高度与重播 |
 | `npm run models` | 用场景的同源几何重建并回读校验 18 个 GLB。可用 `npm run models -- lihu-wheel` 单独更新 |
 | `npm run models -- --check` | 只验证已有模型，检查变换、三角面索引、包围盒、动画和外部依赖 |
 | `npm run capture -- nianhuawan` | 重绘指定场景的横屏及竖屏预览，并沿游线抽帧。修改预览后重新构建 |
-| `npm run markers` | 重新绘制总图六个 SVG 地标 |
+| `npm run markers` | 重新绘制总图十个 SVG 地标 |
 | `npm run release` | 重建并在 `release/` 生成离线包、模型包和 SHA-256 清单。在独立 Git 仓库中还会从 Git 已跟踪的工作区文件生成源码包 |
 
 截图和端到端测试默认使用本机 Google Chrome。也可以执行 `npx playwright install chromium` 并设置 `BROWSER=chromium`。使用 `CHECK=./test-results npm test` 可保留检查图。单景的个别导出脚本详见各自的 README。
