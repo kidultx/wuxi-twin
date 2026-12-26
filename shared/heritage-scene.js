@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createLanguageToggle } from './i18n.js'
 export function startHeritageScene(config) {
   const $ = (q) => document.querySelector(q)
   const canvas = $('#scene'), main = document.querySelector('main')
+  createLanguageToggle({ sceneId: config.id, info: config })
   const fallback = () => {
     main.classList.add('still')
     document.body.classList.add('still')

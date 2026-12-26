@@ -3,6 +3,7 @@ import { icon } from '../icons.js'
 import { V, clamp, lerp, smooth } from '../math.js'
 import { createStage } from './stage.js'
 import { planPanel } from './plan.js'
+import { createLanguageToggle } from '../i18n.js'
 
 const $ = (query) => document.querySelector(query)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -63,6 +64,8 @@ export function start({ createScene, config, info, pictures, portraits, plan }) 
     turn = 0,
     tilt = 0
   document.body.dataset.scene = info.id
+  const languageScene = info.id === 'jichang-garden' ? 'jichang' : info.id === 'lihu-wheel' ? 'lihu' : info.id
+  createLanguageToggle({ sceneId: languageScene, info, config })
   for (const el of document.querySelectorAll('[data-icon]')) iconButton(el, el.dataset.icon, el.title)
   const panel = plan
     ? planPanel(plan, info, () => {

@@ -131,6 +131,7 @@ export function atlas(scenes, pins, select) {
     )
     const layer = $('#markers')
     layer.style.setProperty('--size', size + 'px')
+    layer.style.setProperty('--icon-height', size * 0.6415 + 'px')
     layer.style.setProperty('--type', type + 'px')
     layer.style.setProperty('--label-h', labelH + 'px')
     placed = boxes

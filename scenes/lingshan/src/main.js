@@ -1,3 +1,4 @@
+import { createLanguageToggle } from '../../../shared/i18n.js'
 import {createWorld} from './scene.js'
 import {views,pose,notes} from './views.js'
 import {V,clamp,PI,cos,sin,abs,lerp,max,min} from './mesh.js'
@@ -9,6 +10,7 @@ import v4 from '../assets/view4.webp'
 import v5 from '../assets/view5.webp'
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+createLanguageToggle({ sceneId: 'lingshan' })
 const root=$('main'),canvas=$('canvas'),gallery=$('#gallery'),dlg=$('#sheet'),detail=$('#detail')
 const photos=[v0,v1,v2,v3,v4,v5],reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v))

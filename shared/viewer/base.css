@@ -436,3 +436,10 @@ hr {
     transition: none !important;
   }
 }
+
+.language-toggle {
+  min-width: 42px;
+  padding-inline: 10px;
+  font-size: 11px;
+  letter-spacing: .08em;
+}

@@ -1,6 +1,7 @@
 import scenes from 'atlas:scenes'
 import { atlas } from './atlas.js'
 import { icon } from '../shared/icons.js'
+import { createLanguageToggle } from '../shared/i18n.js'
 const $ = (q) => document.querySelector(q)
 const count = scenes.length
 const pad = (n) => String(n).padStart(2, '0')
@@ -84,6 +85,7 @@ function sync() {
   )
 }
 sync()
+createLanguageToggle({ sceneId: 'portal', scenes })
 addEventListener('hashchange', sync)
 $('#next').onclick = () => choose(current + 1)
 $('#prev').onclick = () => choose(current - 1)

@@ -2,6 +2,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { engine } from './engine.js'
 import { views, journey } from './views.js'
 import { icon } from '../../../shared/icons.js'
+import { createLanguageToggle } from '../../../shared/i18n.js'
 import { V, smooth } from '../../../shared/math.js'
 import v0 from '../assets/view0.webp'
 import v1 from '../assets/view1.webp'
@@ -16,6 +17,7 @@ const canvas = $('canvas'),
   app = $('main'),
   panel = $('dialog'),
   poster = $('#poster')
+createLanguageToggle({ sceneId: 'qingmingqiao' })
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches
 let api,
   controls,

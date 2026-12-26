@@ -4,6 +4,7 @@ import { map, ground } from './terrain.js'
 import { PI, V, sin, cos, max, min, clamp, abs, smooth, hypot, lerp } from './math.js'
 import { views, coords } from './views.js'
 import { icon } from '../../../shared/icons.js'
+import { createLanguageToggle } from '../../../shared/i18n.js'
 import { makeChart } from './chart.js'
 import a from '../assets/scene0.webp'
 import b from '../assets/scene1.webp'
@@ -20,6 +21,7 @@ const $ = (id) => document.getElementById(id),
 const canvas = $('lake'),
   root = $('explorer'),
   gallery = $('gallery')
+createLanguageToggle({ sceneId: 'yuantouzhu' })
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches
 let api,
   view = 0,
