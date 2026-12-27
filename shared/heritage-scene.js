@@ -172,6 +172,25 @@ export function startHeritageScene(config) {
     }
     return base
   }
+  const canalShop = (x, z, side, variant = 0) => {
+    const width = 8 + (variant % 3)
+    const depth = 7.4
+    const height = 3.5 + (variant % 2) * 0.45
+    traditionalHouse(x, z, width, depth, height, variant)
+    const face = x + side * (width / 2 + 0.08)
+    box(0.14, 1.85, 1.15, face, 0.2, z, darkWood)
+    for (const dz of [-2.25, 2.25]) box(0.12, 0.92, 1.15, face, 1.28, z + dz, variant % 2 ? paleStone : material('#b9d0c6'))
+    box(1.15, 0.14, depth * 0.9, x + side * (width / 2 + 0.55), height * 0.68, z, roofMaterial)
+    box(0.22, 0.12, depth * 0.96, x + side * (width / 2 + 1.05), height * 0.6, z, wood)
+    box(0.13, 0.5, 1.25, x + side * (width / 2 + 0.2), height * 0.75, z, material(config.accent))
+    lantern(x + side * (width / 2 + 0.9), height * 0.58, z, 0.42)
+  }
+  const canalPier = (x, z, side) => {
+    const center = x + side * 6.5
+    box(10, 0.22, 2.7, center, 0.12, z, paleStone, true, true)
+    for (const dx of [-3.8, 3.8]) cylinder(0.15, 0.85, center + dx, 0.12, z - 1.02, wood, 8)
+    lantern(center + side * 3.5, 1.8, z, 0.55)
+  }
   const screenWall = (x, z, w = 9, h = 3.4) => {
     box(w, h, 0.35, x, 0, z, paleStone)
     box(w * 0.76, 0.28, 0.2, x, h * 0.67, z - 0.22, darkWood)
@@ -365,17 +384,31 @@ export function startHeritageScene(config) {
     slab(27, 150, -24, 0, 0, material('#796f64'))
     slab(27, 150, 24, 0, 0, material('#857765'))
     for (let z = -58, i = 0; z <= 58; z += 10.5, i++) {
-      traditionalHouse(-25 + (i % 2), z, 8 + (i % 3), 7.2, 3.5 + (i % 2) * 0.45, i)
-      traditionalHouse(25 - (i % 2), z + 2, 8.5, 7.5, 3.2 + (i % 3) * 0.35, i + 1)
+      canalShop(-25 + (i % 2), z, 1, i)
+      canalShop(25 - (i % 2), z + 2, -1, i + 1)
       streetLamp(-12, z - 2, i % 2 === 0)
       streetLamp(12, z + 2, i % 2 !== 0)
       if (i % 2 === 0) lantern(-18, 4.7, z, 0.7)
     }
     bridge(0, -28, 22, paleStone)
+    box(21, 0.22, 0.28, 0, 2.28, -29.15, darkWood)
+    box(21, 0.22, 0.28, 0, 2.28, -26.85, darkWood)
+    for (let x = -9; x <= 9; x += 3) {
+      cylinder(0.11, 0.8, x, 1.95, -29.15, wood, 8)
+      cylinder(0.11, 0.8, x, 1.95, -26.85, wood, 8)
+    }
     paifang(0, 57, 1.15)
     gate(0, -61, 10, 7.5, roofMaterial)
     screenWall(-28, 20, 9, 3.2)
     screenWall(28, -7, 9, 3.2)
+    canalPier(-24, 12, 1)
+    canalPier(24, -4, -1)
+    canalPier(-24, -42, 1)
+    for (let z = -52; z <= 52; z += 13) {
+      cylinder(0.12, 2.9, -10.8, 0, z, wood, 8)
+      cylinder(0.12, 2.9, -13.0, 0, z, wood, 8)
+      box(2.8, 0.18, 3.8, -11.9, 2.8, z, roofMaterial)
+    }
     boat(-1, 31, 0.9, 0, true)
     boat(2, -2, 0.72, Math.PI, true)
     boat(-2, -48, 0.82, 0, true)
