@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { discover, root } from './scenes.mjs'
@@ -32,11 +32,11 @@ try {
   }
 
   git(['read-tree', '--empty'])
+  const blobPath = join(work, 'blob')
   for (const [path, local] of files) {
-    // Keep the marker file non-empty so macOS Git does not leave an empty
-    // stdin hash-object process waiting for EOF during a Pages publish.
     const data = local ? readFileSync(local) : Buffer.from('\n')
-    const blob = git(['hash-object', '-w', '--stdin'], data)
+    writeFileSync(blobPath, data)
+    const blob = git(['hash-object', '-w', blobPath])
     git(['update-index', '--add', '--cacheinfo', '100644,' + blob + ',' + path])
   }
   const tree = git(['write-tree'])
