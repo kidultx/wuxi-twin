@@ -80,7 +80,14 @@ void main(){
   vec3 col;
   float facing=dot(n,sun);
   #ifdef COPPER
+    // Diffuse the bronze highlights across the small folds of the face.
+    float head=smoothstep(84.,88.,P.y)*(1.-smoothstep(7.,9.,abs(P.x)));
     float shadowing=shadow(P,n);
+    if(head>0.){
+      vec3 d=vec3(.068,.041,0.);
+      float soft=shadow(P+d.xyz,n)+shadow(P-d.xyz,n)+shadow(P+d.yzx,n)+shadow(P-d.yzx,n);
+      shadowing=mix(shadowing,soft*.25,.8*head);
+    }
     float patina=fbm(uv*2.2)-.5;
     float micro=noise(uv*26.)-.5;
     n=normalize(n+vec3(patina*.045,grain*.024,micro*.043));
@@ -96,6 +103,7 @@ void main(){
     vec3 indirect=vec3(.16,.154,.148)+ambient*(.14+.08*n.y)+vec3(.75,.81,.89)*reflection;
     vec3 warm=vec3(1.,.87,.72)*(.58*lit+.06*sat(facing));
     vec3 spec=vec3(1.,.914,.68)*(.27*pow(nh,13.)+.86*pow(nh,64.)+1.52*pow(nh,270.))*shadowing;
+    spec=mix(spec,vec3(1.,.92,.74)*(.22*pow(nh,12.)+.35*pow(nh,54.)+.24*pow(nh,146.))*shadowing,head);
     col=metal*(indirect*ao+sunTint*warm*sqrt(ao));
     col+=(spec*sunTint*ao+F*(.19+.34*sky)*vec3(1.,.92,.78)*ao)*C;
     col*=1.+patina*.14+grain*.05+micro*.058;

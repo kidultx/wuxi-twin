@@ -5,31 +5,35 @@
   "en": "Huishan",
   "district": "梁溪区",
   "theme": "山林泉脉",
-  "intro": "沿石阶登临惠山，经过二茅峰林线与听松亭，俯瞰太湖与无锡城。",
-  "cover": "assets/cover.svg",
+  "intro": "登上惠山三峰，沿林间石阶看听松亭与锡惠索道，在三茅峰眺望无锡。",
+  "cover": "assets/view0.webp",
   "symbol": "assets/marker.svg",
   "anchor": [
-    120.2518,
-    31.6046
+    120.25213140300079,
+    31.5823486173993
   ],
   "origin": [
-    120.2518,
-    31.6046
+    120.26,
+    31.58
   ],
-  "zBearing": 150,
-  "datum": "概念化山径地面",
+  "zBearing": 180,
+  "datum": "Mapzen 地形与三峰海拔控制点",
   "features": [
-    "山径登高",
+    "三峰登山径",
     "听松亭",
-    "城市远眺"
+    "锡惠索道",
+    "无锡电视塔",
+    "三茅峰"
   ],
   "sources": [
-    "https://www.wuxi.gov.cn/",
-    "https://www.openstreetmap.org/copyright"
+    "https://www.wuxi.gov.cn/doc/2024/07/15/3846939.shtml",
+    "https://www.openstreetmap.org/copyright",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://download.geofabrik.de/asia/china/jiangsu.html"
   ],
   "entry": "dist/index.html",
-  "status": "概念重建 · 程序模拟",
-  "subtitle": "二茅峰　·　听松亭",
+  "status": "米制地形 · 近似重建",
+  "subtitle": "惠山三峰 · 328.98 m",
   "color": "#456b55",
   "accent": "#f2d28e",
   "ground": "#315544",
@@ -47,53 +51,76 @@
   ],
   "points": [
     [
-      "山门",
-      [
-        0,
-        3,
-        28
-      ]
-    ],
-    [
-      "竹林石阶",
-      [
-        -12,
-        8,
-        9
-      ]
-    ],
-    [
       "听松亭",
       [
-        10,
-        14,
-        -6
+        -96,
+        235.2,
+        -16
+      ]
+    ],
+    [
+      "登山口",
+      [
+        530,
+        30.4,
+        45
+      ]
+    ],
+    [
+      "林间石阶",
+      [
+        212.44803631750455,
+        121.53788384434102,
+        -70.47053886982573
+      ]
+    ],
+    [
+      "锡惠索道",
+      [
+        129,
+        188,
+        183
       ]
     ],
     [
       "二茅峰",
       [
-        0,
-        27,
-        -27
+        -503,
+        391,
+        -54
+      ]
+    ],
+    [
+      "三茅峰",
+      [
+        -1739,
+        335,
+        -831
       ]
     ],
     [
       "惠山远眺",
       [
-        32,
-        40,
-        30
+        -2350,
+        663,
+        -1560
       ]
     ]
   ],
   "route": [
-    "山门",
-    "竹林石阶",
-    "听松亭",
-    "二茅峰"
+    "登山口",
+    "林间石阶",
+    "头茅峰",
+    "二茅峰",
+    "山脊鞍部",
+    "三茅峰"
   ],
-  "routeName": "沿线漫游",
-  "routeDuration": 36,
-  "kind": "mountain"
+  "routeName": "三峰登山径",
+  "routeDuration": 2753.0934884004855,
+  "kind": "mountain",
+  "metresPerDegree": [
+    94975,
+    110878
+  ],
+  "routeLength": 2753.0934884004855
 }

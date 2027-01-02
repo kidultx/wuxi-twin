@@ -1,109 +1,17 @@
 // Sculpt in a front elevation with positive z towards the staircase. World units are metres.
-import {Form,PI,TAU,sin,cos,sqrt,abs,pow,max,min,smooth,bell,clamp,lerp,spline,curve,atan2,hypot,color,V} from './mesh.js'
+import {Form,PI,TAU,sin,cos,sqrt,abs,max,smooth,bell,clamp,lerp,spline,curve} from './mesh.js'
+import {head} from './head.js'
 const bronze=0xfff3dc, edge=0xfff9df, dark=0x664731
 const sx=.083, sy=79/911
 const xyz=(x,y,z)=>[x*sx,101.5-(y-84.5635)*sy,z*sx]
 export function sculpture(){
   const g=new Form(xyz)
-  head(g)
+  head(g,bronze)
   robe(g)
   sleeves(g)
   hands(g)
   feet(g)
   return g.end()
-}
-function head(g){
-  const r=(y)=>curve(y,93,1,106,39,123,56,141,64,166,66,197,65,222,61,239,55,254,44,266,28,272,1)
-  const rz=(y)=>curve(y,93,2,110,54,135,69,165,70,205,68,232,62,250,52,264,36,272,2)
-  const center=y=>curve(y,93,2,150,1,200,9,240,16,258,20,272,29)
-  const relief=(X,y)=>{
-    const x=abs(X),dx=x-31,eye=177+.0019*dx*dx+.074*dx,arc=158+.015*dx*dx+.074*dx
-    let z=3.5*bell(dx,22)*bell(y-207,19)-3.1*bell(dx,26)*bell(y-175,14)
-    z+=4*bell(dx,22)*bell(y-arc+1,5)-2*bell(dx,23)*bell(y-arc-4,3)
-    z+=(6*bell(y-eye+5,5.5)-3.5*bell(y-eye,1.5)+2.3*bell(y-eye-4,3.5))*bell(dx,17)
-    z+=12*bell(x,7.7)*bell(y-190,25)+14.5*bell(x,9.6)*bell(y-201,7.1)
-    z+=9*bell(x-10,5.4)*bell(y-204,5)-4*bell(x-8,3)*bell(y-207,1.8)
-    z+=3.4*bell(x,16)*bell(y-213,11)-1.1*bell(x,2)*bell(y-214,5)
-    z-=2*bell(x-16-.57*(y-211),2.8)*bell(y-217,10)
-    const line=225.8-.0085*x*x
-    z+=7*bell(x,23)*bell(y-225,14)
-    z+=smooth(23,12,x)*(3.1*bell(y-line+3.6+.85*bell(x-5,3),2.7)+4.6*bell(y-line-4.3,3.1)-2.1*bell(y-line,1.4))
-    z-=2*bell(x-21,2.5)*bell(y-222,3)+2*bell(x,18)*bell(y-236,4)
-    z+=7*bell(x,24)*bell(y-249,13)
-    return z
-  }
-  function front(x,y){
-    return center(y)+rz(y)*pow(max(0,1-(abs(x)/r(y))**2.42),1/2.42)+relief(x,y)
-  }
-  g.grid(208,158,(u,v)=>{
-    let a=TAU*(u-.5), y=lerp(94,272,v), x=r(y)*sin(a)
-    let z=cos(a)>0?front(x,y):center(y)+rz(y)*cos(a)
-    let shade=1
-    if(cos(a)>.38){
-      let dx=abs(x)-31
-      shade-=.48*bell(y-177-.0019*dx*dx-.074*dx,1.4)*bell(dx,17)
-      shade-=.54*bell(y-225.8+.0085*x*x,1.3)*smooth(23,16,abs(x))
-      shade-=.5*bell(abs(x)-8,3.8)*bell(y-207,1.75)
-    }
-    return [x,y,z,shade]
-  },bronze,false,true)
-  for(const d of [-1,1]){
-    // Fine cast brow ridges and half-closed eyelids.
-    for(let j=0;j<3;j++){
-      const pts=[]
-      for(let i=0;i<=26;i++){
-        let u=i/26,x=lerp(j?12:7,j?51:56,u),h=x-31
-        let y=j===0?158+.015*h*h+.074*h:177+.0019*h*h+.074*h+(j===1?0:2.85*sin(u*PI))
-        pts.push([d*x,y,front(x,y)+(j===1?.95:.18)])
-      }
-      g.tube(pts,j===0?[.23,1.4,1.62,1.1,.05]:[.08,.7,.85,.75,.04],j===2?bronze:j===1?0x4b372e:0x896240,42,8)
-    }
-    // Long lobes with a continuous helical rim.
-    g.grid(40,60,(u,v)=>{
-      let a=TAU*u,y=172+v*108,c=spline(v,62,69,65,61,63,67)
-      let e=curve(v,0,.1,.12,11,.29,12,.52,9,.73,7.5,.93,7,1,.4)
-      e=v>.89?7*sqrt(max(0,1-((v-.89)/.11)**2)):e
-      return [d*(c+e*sin(a)),y,12+e*cos(a)+v*17-5*bell(a-PI*2,.65)*bell(y-205,24)]
-    },bronze,d<0,true)
-    g.tube([[60*d,188,20],[71*d,179,24],[79*d,185,24],[76*d,204,25],[70*d,219,28],[65*d,239,31]],[1.1,3.5,3,2,.25],edge,32)
-    g.tube([[67*d,194,24],[72*d,192,25],[70*d,201,26],[65*d,206,24],[66*d,216,28]],[1,2.5,1.5,.5],bronze)
-  }
-  g.ball(0,144,front(0,144),3.55,3.55,2.3,0xffffef)
-  let smile=[]
-  for(let i=-20;i<=20;i++){let y=225.8-.0085*i*i;smile.push([i,y,front(i,y)+.7])}
-  g.tube(smile,[.02,.57,.66,.57,.02],0x795644,48,7)
-  g.grid(72,48,(u,v)=>{
-    const a=TAU*u,y=225+v*95,r=curve(y,225,41,257,43,267,45.5,280,47,292,52,320,76)-1.45*bell(y-272,2)-1.28*bell(y-282,2.2)
-    return [sin(a)*r,y,cos(a)*r*1.1+2]
-  },bronze,false,true)
-  // Rounded curls arranged in staggered bands around the whole head.
-  const hair=0x846a58
-  const cap=(a,t)=>{
-    let radius=curve(t,0,0,.09,24,.19,34,.29,35,.37,46,.56,58,.76,65,1,66)
-    let y=curve(t,0,93,.13,95,.27,102,.38,106,.62,115,.84,124,1,132)
-    let drop=(1-cos(a))*34*t**1.7+11*smooth(1.02,1.5,abs(atan2(sin(a),cos(a))))*t**2
-    let edgeR=max(radius,r(y+drop)+1)
-    radius=lerp(radius,edgeR,smooth(.03,.65,1-cos(a)))
-    return [radius*sin(a),y+drop,1+cos(a)*radius*1.082+drop*.057]
-  }
-  g.grid(72,30,(u,v)=>cap(TAU*u,v),0x674f40,false,true)
-  for(let j=0;j<10;j++){
-    let t=(j+.3)/9.3
-    const count=[5,14,19,23,27,30,33,36,37,37][j]
-    for(let i=0;i<count;i++){
-      let a=TAU*(i+j*.5)/count,[x,y,z]=cap(a,t)
-      let s=lerp(5.25,6.25,t),ny=-cos(min(t*1.65,PI/2)),nx=sin(a)*sqrt(1-ny*ny),nz=cos(a)*sqrt(1-ny*ny)
-      g.grid(10,7,(u,v)=>{
-        let b=u*TAU,p=(v-.5)*PI,l=s*(1+.085*sin(p*12+b)),rad=cos(p)*l
-        return [x+rad*sin(b)+nx*2.4,y+sin(p)*l*1.1+ny*2.4,z+rad*cos(b)+nz*2.4,1+.16*sin(p*12+b)]
-      },hair,false,true)
-    }
-  }
-  // Temple curls continue down from the hairline.
-  for(let d of [-1,1])for(let j=0;j<4;j++)for(let i=0;i<3;i++){
-    let a=d*(1.18+i*.145+j*.025),[x,y,z]=cap(a,1)
-    g.ball(x*1.004,y+10+j*9,z,5,5.4,5,hair,10,7)
-  }
 }
 function feet(g){
   for(let d of [-1,1]){

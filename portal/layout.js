@@ -35,6 +35,8 @@ export function layout(points, width, height, obstacles, scale) {
     const w = Math.max(size, p.chars * type * 1.09 + (small ? 19 : 32))
     const samples = []
     const offsets = [0, -0.22, 0.22, -0.43, 0.43, -0.65, 0.65, -0.88, 0.88, -1.16, 1.16]
+    // Leave room for both canal landmarks when their dots are only a few pixels apart.
+    if (small) offsets.push(-1.48, 1.48, -1.8, 1.8)
     for (const step of offsets) {
       const x = clamp(p.x + step * w, w * 0.5 + space, width - w * 0.5 - space)
       for (const lift of [0, 0.23, 0.52, 0.85]) {

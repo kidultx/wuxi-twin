@@ -4,32 +4,44 @@
   "name": "雪浪山",
   "en": "Xuelang Mountain",
   "district": "滨湖区",
-  "theme": "花海茶园",
-  "intro": "在雪浪山的茶园与花田间上坡，登上观景台远望太湖，感受四季花海的色彩。",
-  "cover": "assets/cover.svg",
+  "theme": "花海茶山",
+  "intro": "从东麓薰衣草花田飞越横山寺与雪浪贡茶园，在天空之境看御茶楼倒影，沿山脊远眺太湖。",
+  "cover": "assets/view0.webp",
   "symbol": "assets/marker.svg",
   "anchor": [
-    120.221,
-    31.461
+    120.25617,
+    31.45892
   ],
   "origin": [
-    120.221,
-    31.461
+    120.25617,
+    31.45892
   ],
-  "zBearing": 205,
-  "datum": "概念化坡地地面",
+  "zBearing": 180,
+  "datum": "WGS84 局部米制，Mapzen DEM 高程减4米湖面参考",
   "features": [
-    "茶园漫步",
-    "花海观景台",
-    "太湖远眺"
+    "薰衣草花海",
+    "雪浪贡茶园",
+    "御茶楼 · 太湖第一峰",
+    "天空之境",
+    "横山寺",
+    "蒋子书院",
+    "花茶与建筑近观"
   ],
   "sources": [
-    "https://www.wuxi.gov.cn/",
-    "https://www.openstreetmap.org/copyright"
+    "https://daj.wuxi.gov.cn/doc/2013/01/22/2426774.shtml",
+    "https://www.wxbh.gov.cn/doc/2024/03/13/4197204.shtml",
+    "https://www.wxbh.gov.cn/doc/2025/07/15/4612667.shtml",
+    "https://www.ouhua.info/2025/0517/56459.html",
+    "https://news.jstv.com/a/20170617/1497681218709.shtml",
+    "https://mapcarta.com/28999956",
+    "https://mapcarta.com/N2883146572",
+    "https://mapcarta.com/N7977584200",
+    "https://www.openstreetmap.org/copyright",
+    "https://registry.opendata.aws/terrain-tiles/"
   ],
   "entry": "dist/index.html",
-  "status": "概念重建 · 程序模拟",
-  "subtitle": "茶园　·　花海观景台",
+  "status": "实景参考重建 · 高程模拟",
+  "subtitle": "花海 · 贡茶 · 太湖",
   "color": "#4e7254",
   "accent": "#ffcf91",
   "ground": "#315544",
@@ -47,53 +59,80 @@
   ],
   "points": [
     [
-      "山脚花田",
-      [
-        -15,
-        4,
-        22
-      ]
-    ],
-    [
-      "茶园坡道",
+      "御茶楼",
       [
         4,
-        11,
-        7
+        158,
+        36
       ]
     ],
     [
-      "观景台",
+      "薰衣草花海",
       [
-        13,
-        21,
-        -10
+        565,
+        16.48333333333332,
+        102
       ]
     ],
     [
-      "雪浪阁",
+      "横山寺",
       [
-        -8,
-        28,
-        -25
+        446,
+        28.12892561983471,
+        -45
+      ]
+    ],
+    [
+      "雪浪贡茶园",
+      [
+        139,
+        132.19555555555556,
+        146
+      ]
+    ],
+    [
+      "蒋子书院",
+      [
+        -91,
+        114.4,
+        123
+      ]
+    ],
+    [
+      "天空之境",
+      [
+        47,
+        134,
+        29.8
+      ]
+    ],
+    [
+      "雪浪山鸟瞰",
+      [
+        950,
+        554,
+        472
       ]
     ],
     [
       "太湖远眺",
       [
-        31,
-        40,
-        26
+        -2560,
+        865,
+        600
       ]
     ]
   ],
   "route": [
-    "山脚花田",
-    "茶园坡道",
-    "观景台",
-    "太湖远眺"
+    "薰衣草花海",
+    "横山寺",
+    "雪浪贡茶园",
+    "蒋子书院",
+    "御茶楼",
+    "天空之境"
   ],
-  "routeName": "沿线漫游",
-  "routeDuration": 36,
-  "kind": "hill"
+  "routeName": "山水飞览",
+  "routeDuration": 82,
+  "kind": "hill",
+  "routeLength": 1204.677072429582
 }

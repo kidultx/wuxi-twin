@@ -41,11 +41,21 @@ function select(i){
 function staticView(i){
   $('#poster').src=photos[i];$('#poster').alt=views[i][0]
 }
+function cameraPose(view){
+  const p=pose(view)
+  // Leave space for the controls beside the ear on narrow screens.
+  if(view===views[3]){
+    const portrait=clamp((.56-innerWidth/innerHeight)/.1)
+    p.fov+=4*portrait
+    p.x+=.7*portrait
+  }
+  return p
+}
 function gotoView(i){
   setOrbit(false);closeDetail();setMeasure(false)
   select(i)
   if(!world){staticView(i);return}
-  fly(pose(views[i]))
+  fly(cameraPose(views[i]))
 }
 views.forEach(([title],i)=>{
   const button=document.createElement('button');button.className='view'
@@ -70,7 +80,7 @@ function inspect(i){
   detail.querySelector('h2').textContent=notes[i][0]
   detail.querySelector('p').textContent=notes[i][4]
   detail.hidden=false
-  fly(pose(notes[i][3]))
+  fly(cameraPose(notes[i][3]))
   detail.querySelector('button').focus({preventScroll:true})
 }
 const points=notes.map(([name,coord,side],i)=>{

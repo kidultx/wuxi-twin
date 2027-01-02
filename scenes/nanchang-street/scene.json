@@ -6,17 +6,17 @@
   "district": "梁溪区",
   "theme": "古运河夜游",
   "intro": "沿南长街穿过灯影与水巷，在清名桥外寻找码头、牌楼和运河两岸的生活。",
-  "cover": "assets/cover.svg",
+  "cover": "assets/view0.webp",
   "symbol": "assets/marker.svg",
   "anchor": [
-    120.308,
-    31.555
+    120.30675622720051,
+    31.563863036859146
   ],
   "origin": [
-    120.308,
-    31.555
+    120.3130734,
+    31.5578587
   ],
-  "zBearing": 180,
+  "zBearing": 135.1683,
   "datum": "概念化古运河水面",
   "features": [
     "河街漫步",
@@ -25,75 +25,82 @@
   ],
   "sources": [
     "https://www.wuxi.gov.cn/",
-    "https://www.openstreetmap.org/copyright"
+    "https://www.openstreetmap.org/copyright",
+    "https://daj.wuxi.gov.cn/doc/2013/02/05/2426780.shtml",
+    "https://download.geofabrik.de/asia/china/jiangsu.html",
+    "https://www.openstreetmap.org/way/47701570"
   ],
   "entry": "dist/index.html",
   "status": "概念重建 · 程序模拟",
   "subtitle": "古运河　·　灯影水巷",
-  "color": "#365b63",
-  "accent": "#ffd38c",
-  "ground": "#2b4c41",
-  "wall": "#d5ad79",
-  "roof": "#4a2523",
-  "sky": [
-    "#93bdd1",
-    "#e59563",
-    "#17283d"
-  ],
-  "sun": [
-    "#fff1c4",
-    "#ffb277",
-    "#9ab8ff"
-  ],
+  "color": "#151e22",
+  "accent": "#e6b477",
   "points": [
     [
       "牌楼入口",
       [
-        -18,
-        4,
-        21
-      ]
-    ],
-    [
-      "水巷码头",
-      [
-        6,
-        3,
-        7
-      ]
-    ],
-    [
-      "清名桥外",
-      [
-        18,
-        6,
-        -11
+        44.74759137769447,
+        3.34,
+        -909
       ]
     ],
     [
       "灯影河街",
       [
-        -10,
-        5,
-        -25
+        20.127565071368597,
+        3.23,
+        -615
+      ]
+    ],
+    [
+      "水巷码头",
+      [
+        -2.193553074547216,
+        3.95,
+        -153.3
+      ]
+    ],
+    [
+      "古运河",
+      [
+        7.0346106494305936,
+        2.45,
+        -186
+      ]
+    ],
+    [
+      "桥畔灯影",
+      [
+        -5.355399749653339,
+        4.4,
+        -41
       ]
     ],
     [
       "运河鸟瞰",
       [
-        30,
-        32,
-        30
+        -76.1075312096427,
+        68,
+        63
       ]
     ]
   ],
   "route": [
-    "牌楼入口",
+    "跨塘桥",
+    "灯影河街",
+    "金塘桥",
+    "大公桥",
     "水巷码头",
-    "清名桥外",
-    "灯影河街"
+    "清名桥",
+    "步行段南端"
   ],
-  "routeName": "沿线漫游",
-  "routeDuration": 36,
-  "kind": "canal"
+  "routeName": "沿街漫步",
+  "routeDuration": 942.4004779016523,
+  "kind": "canal",
+  "metresPerDegree": [
+    94945,
+    110878
+  ],
+  "routeLength": 1319.360669062313,
+  "streetLength": 5230.0660946223725
 }

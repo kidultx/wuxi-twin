@@ -1,0 +1,134 @@
+#plan {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  background: #314b41;
+  border-radius: 10px;
+}
+#map-pins button {
+  height: 35px;
+}
+#route {
+  font-variant-numeric: tabular-nums;
+}
+#detail-button {
+  display: none;
+  position: absolute;
+  bottom: 21%;
+  left: var(--edge);
+  padding: 9px 17px;
+  border-radius: 23px;
+}
+.still:not(:has(#detail:not([hidden]))) #detail-button,
+.ready.detail-link:not(.clean) #detail-button {
+  display: flex;
+}
+#views {
+  max-width: calc(100vw - 415px);
+  gap: clamp(8px, 1vw, 16px);
+}
+.view {
+  width: clamp(76px, 7.7vw, 129px);
+}
+.view span {
+  letter-spacing: 0.035em;
+  max-width: 100%;
+  font-size: clamp(11px, 1.03vw, 15px);
+}
+:lang(en) .view span {
+  line-height: 1.04;
+  bottom: 6px;
+}
+#views:has(.view:nth-child(8)) .view {
+  width: clamp(72px, 7.15vw, 128px);
+}
+@media (max-width: 1150px) {
+  #views {
+    max-width: calc(100vw - 310px);
+    gap: 9px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  #board,
+  #layers button {
+    flex-direction: column;
+  }
+}
+@media (max-width: 960px) {
+  #views {
+    max-width: calc(100vw - 245px);
+  }
+}
+@media (max-width: 740px) {
+  #route {
+    font-size: 11px;
+  }
+  .view,
+  #views:has(.view:nth-child(8)) .view {
+    width: 92px;
+  }
+  .view span {
+    font-size: 13px;
+  }
+  #detail-button {
+    bottom: 161px;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  #views {
+    max-width: 100vw;
+  }
+  #board,
+  #layers button {
+    flex-direction: row;
+  }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  #views {
+    max-width: 56vw;
+  }
+  #detail-button {
+    bottom: 84px;
+  }
+}
+@media (max-width: 425px) {
+  :lang(en) .brand b,
+  :lang(en) .mark {
+    display: none;
+  }
+  :lang(en) h1 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  :lang(en) h1 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 740px) and (orientation: landscape) {
+  :lang(en) .brand b {
+    display: none;
+  }
+  :lang(en) h1 {
+    font-size: 16px;
+  }
+}
+
+/* The static viewer has no floating labels. Stack its status and detail link. */
+.still:has(#detail-button:not([hidden])) #state {
+  bottom: calc(21% + 52px);
+}
+.still:has(#detail:not([hidden])) #state {
+  display: none;
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .still:has(#detail-button:not([hidden])) #state {
+    bottom: 212px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .still:has(#detail-button:not([hidden])) #state {
+    bottom: 134px;
+  }
+}

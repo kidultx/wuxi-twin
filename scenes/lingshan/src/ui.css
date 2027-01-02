@@ -225,3 +225,15 @@ a,a:visited{color:var(--gold);text-underline-offset:3px}
 @media(max-width:740px) and (orientation:portrait){
   #explorer:has(#detail:not([hidden])) #tools{opacity:0;pointer-events:none}
 }
+/* Share the second row with the atlas navigation on phones. */
+@media(max-width:740px) and (orientation:portrait){
+  header:has(#atlas-nav) #times{position:absolute;top:calc(100% + 8px);left:auto;right:0;margin:0}
+}
+@media(max-width:450px){
+  html:lang(en) header:has(#atlas-nav) #times svg{display:none}
+  html:lang(en) header:has(#atlas-nav) #times button{font-size:12px;padding-inline:5px}
+}
+@media(max-width:360px){
+  header:has(#atlas-nav) #times svg{display:none}
+  html:lang(en) header:has(#atlas-nav) #times button{font-size:11px;padding-inline:3px}
+}

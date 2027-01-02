@@ -10,18 +10,18 @@
 
 ## 先去哪里
 
-| 景区说明 | 在线体验 | 单体模型 |
+| 景区说明 | 在线体验 | 单体模型或场景源码 |
 | --- | --- | --- |
 | [鼋头渚](scenes/yuantouzhu/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/yuantouzhu/index.html) · 在长春桥切换四季，跟随游船驶向太湖仙岛，试用地表测距 | [桥、楼、船等 8 件](scenes/yuantouzhu/models/) |
-| [灵山大佛](scenes/lingshan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lingshan/index.html) · 沿中轴走近大佛，切换标高，查看莲座和手印 | [佛身、莲座与基座](scenes/lingshan/models/lingshan.glb) |
-| [南长街 · 清名桥](scenes/qingmingqiao/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/qingmingqiao/index.html) · 乘画舫穿过桥洞，或沿灯笼下的河街步行 | [石拱桥、画舫和民居](scenes/qingmingqiao/models/) |
+| [灵山大佛](scenes/lingshan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lingshan/index.html) · 沿中轴走近大佛，切到「瞻仰佛容」近看眉眼、唇线和螺发 | [佛身、莲座与基座](scenes/lingshan/models/lingshan.glb) |
+| [清名桥](scenes/qingmingqiao/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/qingmingqiao/index.html) · 乘画舫穿过桥洞，或沿灯笼下的河街步行 | [石拱桥、画舫和民居](scenes/qingmingqiao/models/) |
 | [寄畅园](scenes/jichang-garden/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/jichang-garden/index.html) · 从七星桥穿过月洞门，在「知鱼槛」轻点水面，看锦鲤游开 | [两座水榭、七星桥和龙光塔](scenes/jichang-garden/models/) |
 | [蠡湖摩天轮](scenes/lihu-wheel/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/lihu-wheel/index.html) · 进入 01 号舱，打开定位图，随转轮上升、远眺蠡湖大桥 | [太湖之星与 64 个活动座舱](scenes/lihu-wheel/models/star-of-taihu.glb) |
 | [拈花湾](scenes/nianhuawan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nianhuawan/index.html) · 沿香月花街看拈花塔逐层点亮，越过屋脊抵达五灯湖 | [拈花塔](scenes/nianhuawan/models/nianhua-pagoda.glb) |
-| [惠山古镇](scenes/huishan-ancient-town/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan-ancient-town/index.html) · 穿过横街、祠堂群与龙光塔借景，查看古镇街巷的程序化重建 | [程序参数场景](scenes/huishan-ancient-town/) |
-| [惠山](scenes/huishan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan/index.html) · 沿山林泉脉登高，观察惠山主峰、二泉与山径视点 | [程序参数场景](scenes/huishan/) |
-| [南长街](scenes/nanchang-street/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nanchang-street/index.html) · 顺着古运河夜游，在河街、拱桥与灯火之间切换视点 | [程序参数场景](scenes/nanchang-street/) |
-| [雪浪山](scenes/xuelang-mountain/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/xuelang-mountain/index.html) · 登上雪浪山花海茶园，查看山坡梯田与太湖方向的观景点 | [程序参数场景](scenes/xuelang-mountain/) |
+| [惠山古镇](scenes/huishan-ancient-town/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan-ancient-town/index.html) · 从直街转入秦园街，沿龙头河走到宝善桥，点标注近看祠堂与门楼 | [程序参数场景](scenes/huishan-ancient-town/) |
+| [惠山](scenes/huishan/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/huishan/index.html) · 沿约 2.75 公里的模拟山径走过头茅峰、二茅峰和三茅峰 | [程序参数场景](scenes/huishan/) |
+| [南长街](scenes/nanchang-street/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/nanchang-street/index.html) · 从跨塘桥走完约 1.32 公里的步行段，或从南长桥出发漫游约 5.23 公里的全街 | [程序参数场景](scenes/nanchang-street/) |
+| [雪浪山](scenes/xuelang-mountain/README.md) | [进入](https://kidultx.github.io/wuxi-twin/scenes/xuelang-mountain/index.html) · 跟随 82 秒空中巡游看薰衣草花田和贡茶园，在「天空之境」看御茶楼倒影 | [程序参数场景](scenes/xuelang-mountain/) |
 
 | [寄畅园](scenes/jichang-garden/assets/view0.webp) | [蠡湖摩天轮](scenes/lihu-wheel/assets/view0.webp) | [拈花湾](scenes/nianhuawan/assets/view0.webp) |
 | --- | --- | --- |
@@ -35,6 +35,7 @@
 - **中英切换**　总图与十处三维景区页面右上角提供 `EN` / `中` 开关，选择会保存在浏览器中，并随页面切换继续使用。
 - **进出景区**　点地标或「景区目录」，再点「进入三维景区」。左上角的「无锡漫游」返回地图，旁边的下箭头可以直接切换到其他景区。
 - **带走单景**　在总图点进入按钮右侧的下载图标，保存当前景区的独立 HTML。单景文件无需其他目录，自动隐藏站内导航。
+- **步行路线**　在南长街点「沿街漫步」，可在「步行段」和「全街」之间切换。在南长街、惠山和惠山古镇，按 M 打开地图，点站名跳转，也可将漫游速度调至 4×、12× 或 32×。
 - **观察与漫游**　寄畅园、蠡湖摩天轮和拈花湾各有六个视点、三档光照和一条可暂停的游线。拖动画面环顾，双击复位。游线中可点击节点或拖动进度条，按 Esc 返回自由视角。
 - **空间定位**　在这三景中按 M 或点右侧地图图标，查看镜头对应的模拟经纬度、相对水面的高度和朝向。摩天轮乘坐时定位图会换成立面图，显示座舱位置。
 

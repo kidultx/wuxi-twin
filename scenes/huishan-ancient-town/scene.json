@@ -5,95 +5,130 @@
   "en": "Huishan Ancient Town",
   "district": "梁溪区",
   "theme": "古镇祠堂",
-  "intro": "穿过横街与祠堂群，在惠山脚下寻找泥人、茶铺与龙光塔的借景。",
-  "cover": "assets/cover.svg",
+  "intro": "以横街、直街和龙头河的真实街区格局为参考，近看粉墙黛瓦的祠堂、古华山门和锡山龙光塔。",
+  "cover": "assets/view0.webp",
   "symbol": "assets/marker.svg",
   "anchor": [
-    120.2648,
-    31.5839
+    120.27196525401422,
+    31.582352134778763
   ],
   "origin": [
-    120.2648,
-    31.5839
+    120.26732234798632,
+    31.581885044824038
   ],
-  "zBearing": 165,
-  "datum": "概念化古镇街巷地面",
+  "zBearing": 173.4,
+  "datum": "龙头河水面，街巷地面近似平整",
   "features": [
     "祠堂群漫游",
-    "惠山泥人",
-    "龙光塔借景"
+    "龙头河水街",
+    "古华山门",
+    "龙光塔借景",
+    "地标建筑近观"
   ],
   "sources": [
-    "https://www.wuxi.gov.cn/",
-    "https://www.openstreetmap.org/copyright"
+    "https://daj.wuxi.gov.cn/doc/2012/10/15/2426734.shtml",
+    "https://huishan.yywxc.com/tpl/bgt/bgt_23.html",
+    "https://huishan.yywxc.com/tpl/yjgl/yjgl_26.html",
+    "https://zyb.taihufengjing.com/Article?Id=c59df9db-cf28-43e0-b16b-e3b1e0558c72",
+    "https://www.openstreetmap.org/copyright",
+    "https://news.sina.cn/sa/2002-03-12/detail-ikknscsi0114690.d.html?vt=4",
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://download.geofabrik.de/asia/china/jiangsu.html"
   ],
   "entry": "dist/index.html",
-  "status": "概念重建 · 程序模拟",
-  "subtitle": "横街　·　祠堂群",
-  "color": "#c66d45",
-  "accent": "#ffd48e",
-  "ground": "#2b4c41",
-  "wall": "#c8a574",
-  "roof": "#6c3428",
-  "sky": [
-    "#93bdd1",
-    "#e59563",
-    "#17283d"
-  ],
-  "sun": [
-    "#fff1c4",
-    "#ffb277",
-    "#9ab8ff"
-  ],
+  "status": "米制地形 · 近似重建",
+  "subtitle": "横街 · 直街 · 龙头河",
+  "color": "#476c55",
+  "accent": "#ac593e",
   "points": [
     [
-      "横街入口",
+      "五里香塍",
       [
-        -11,
-        5,
-        19
+        452.5,
+        3.75,
+        -1.55
       ]
     ],
     [
-      "祠堂照壁",
+      "范文正公祠",
       [
-        7,
-        4,
-        4
+        122,
+        3.5,
+        3.8
       ]
     ],
     [
-      "惠山门",
+      "古华山门",
       [
-        18,
-        7,
-        -15
+        -66,
+        3.55,
+        0
       ]
     ],
     [
-      "龙光塔借景",
+      "人杰地灵坊",
       [
-        -18,
-        10,
-        -26
+        -24,
+        3.55,
+        -70
+      ]
+    ],
+    [
+      "龙头河",
+      [
+        197.37638293509974,
+        3.45,
+        -213.35766408191324
+      ]
+    ],
+    [
+      "二泉书院",
+      [
+        -120,
+        3.55,
+        -31
+      ]
+    ],
+    [
+      "锡山龙光塔",
+      [
+        264,
+        98,
+        129
       ]
     ],
     [
       "古镇鸟瞰",
       [
-        28,
-        34,
-        32
+        393,
+        184,
+        -311
       ]
     ]
   ],
   "route": [
-    "横街入口",
+    "绣嶂街北端",
+    "五里香塍",
     "范文正公祠",
-    "二泉书院",
-    "龙光塔借景"
+    "横直街口",
+    "人杰地灵坊",
+    "龙头河",
+    "宝善桥"
   ],
-  "routeName": "沿线漫游",
-  "routeDuration": 36,
-  "kind": "town"
+  "routeName": "横街直街与水街",
+  "routeDuration": 730.9919679762041,
+  "kind": "town",
+  "introEn": "Explore a reference-informed model of Heng Street, Zhi Street and Longtou River, with whitewashed ancestral halls, Guhua Mountain Gate and Longguang Pagoda.",
+  "statusEn": "Reference-informed · Approximate reconstruction",
+  "featuresEn": [
+    "Ancestral hall walk",
+    "Longtou River",
+    "Guhua Mountain Gate",
+    "Longguang Pagoda vista"
+  ],
+  "metresPerDegree": [
+    94975,
+    110878
+  ],
+  "routeLength": 1023.3887551666858
 }

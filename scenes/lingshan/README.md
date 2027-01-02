@@ -11,7 +11,7 @@
 
 ## 模型依据
 
-[江苏省一带一路网](https://ydyl.jiangsu.gov.cn/art/2023/4/7/art_76472_10856191.html) 和 [无锡马拉松景点介绍](https://wuxi.marathon.org.cn/post-101.html) 记载大佛含莲座高 88 米，连三层基座通高 101.5 米。模型以基座底面为 0 米，莲座底面为 13.5 米。栏杆高出平台，佛像顶点位于 101.5 米。四层莲瓣各 22 瓣。造型参考 [维基共享资源](https://commons.wikimedia.org/wiki/Category:Grand_Buddha_at_Ling_Shan) 的公开照片，采用参数曲面重建。
+[江苏省一带一路网](https://ydyl.jiangsu.gov.cn/art/2023/4/7/art_76472_10856191.html) 和 [无锡马拉松景点介绍](https://wuxi.marathon.org.cn/post-101.html) 记载大佛含莲座高 88 米，连三层基座通高 101.5 米。模型以基座底面为 0 米，莲座底面为 13.5 米。栏杆高出平台，佛像顶点位于 101.5 米。四层莲瓣各 22 瓣。造型参考 [维基共享资源](https://commons.wikimedia.org/wiki/Category:Grand_Buddha_at_Ling_Shan) 的公开照片，采用参数曲面重建。佛容依据 [PHAN013 的正面照](https://commons.wikimedia.org/wiki/File:无锡灵山大佛.jpg) 和 [gdczjkk 的仰视照](https://commons.wikimedia.org/wiki/File:Grand_Buddha_at_Ling_Shan,_China.jpg) 调整眉眼、鼻唇、下颌和螺发的相对位置。
 
 景区布局参考 [祥符禅寺介绍](https://www.xiangfusi.com/ViewMenu.aspx?MenuID=5) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。[地形说明](assets/terrain.txt) 记录 Mapzen 高程数据来源、取样间距和处理方式。地形以 31.43194° N、120.09139° E 为参考中心，局部坐标的 +Z 沿景区中轴线向南偏东约 30°，+Y 向上。周边建筑为简化模型，局部场地做了平整，植被、光照和大气为模拟场景。未接入实地测绘、点云扫描和实时传感器数据。请勿用于工程测量或导航。
 
@@ -24,7 +24,7 @@ npm ci
 npm run build
 ```
 
-在本场景目录（scenes/lingshan）中，若修改了佛像或莲座的网格，先执行 `node tools/bake.mjs` 重新计算顶点遮光。用 `node tools/model.mjs lingshan.glb` 导出单体模型，文件中包含佛身、莲花座和三层基座三个独立网格。导出脚本会回读文件，测试索引、分组及垂向尺寸。GLB 使用米为单位、Y 轴朝上、正面朝 +Z，适合展示和二次编辑，未针对实体打印进行封闭性处理。
+在本场景目录（scenes/lingshan）中，若修改了佛像或莲座的网格，先执行 `node tools/bake.mjs` 重新计算顶点遮光。再执行 `node tools/capture.mjs` 更新六个视点的预览图。用 `node tools/model.mjs models/lingshan.glb` 导出单体模型，文件中包含佛身、莲花座和三层基座三个独立网格。导出脚本会回读文件，测试索引、分组及垂向尺寸。GLB 使用米为单位、Y 轴朝上、正面朝 +Z，适合展示和二次编辑，未针对实体打印进行封闭性处理。
 
 ## 素材
 

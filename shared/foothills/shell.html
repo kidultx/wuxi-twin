@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142231">
+<title>__TITLE__ · 无锡漫游</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="explorer" aria-label="__TITLE__三维场景">
+  <img id="poster" alt="__TITLE__" draggable="false" src="__COVER__">
+  <canvas id="scene" aria-label="__TITLE__三维场景" tabindex="0"></canvas>
+  <div class="shade"></div>
+  <div id="points" aria-label="景点标注"></div>
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 60 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 34a25 25 0 1 1 50 0M5 37 21 15l11 15 8-10 15 17M8 42q14-6 23-3t21 3M15 47q12-4 22-1l9 2M23 51h15M16 23l5 2 4-4"/><circle cx="33" cy="14" r="3" fill="currentColor"/>
+      </svg>
+      <h1>__TITLE__</h1><b data-i18n-skip>无锡</b><span class="subtitle">__SUBTITLE__</span>
+    </div>
+    <nav class="toptools" aria-label="场景控制">
+      <div id="modes" class="glass" role="group" aria-label="模拟光照">
+        <button data-mode="0" data-icon="sun" aria-pressed="true">晴昼</button>
+        <button data-mode="1" data-icon="set" aria-pressed="false">夕照</button>
+        <button data-mode="2" data-icon="moon" aria-pressed="false">灯夜</button>
+      </div>
+      <button id="about" class="circle glass" data-icon="info" title="景区档案与操作说明"></button>
+      <button id="full" class="circle glass" data-icon="expand" title="全屏"></button>
+      <button id="language" class="circle glass">EN</button>
+    </nav>
+  </header>
+  <aside id="tools" aria-label="三维工具">
+    <button id="compass" class="glass" title="朝向正北">
+      <svg id="dial" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="31" fill="none" stroke="#fff" opacity=".63" stroke-width="3" stroke-dasharray=".75 3.3"/>
+        <path d="M0-21 6.6 1H-6.6Z" fill="#ffd991"/><path d="M0-21 6.6 1H0Z" fill="#c89447"/>
+        <path d="M0 21-6.6 1H6.6Z" fill="#f8f9f5"/><path d="M0 21 6.6 1H0Z" fill="#aaa9a2"/>
+        <rect x="-8" y="-38" width="16" height="15" rx="4" fill="#273438"/><text y="-26" text-anchor="middle" fill="#ffde9e" font-size="13" font-family="Georgia">N</text>
+      </svg>
+    </button>
+    <div id="zoom" class="glass">
+      <button id="plus" data-icon="plus" title="放大"></button>
+      <button id="minus" data-icon="minus" title="缩小"></button>
+    </div>
+    <button id="home" class="circle glass" data-icon="home" title="回到全景"></button>
+    <button id="hide" class="circle glass" data-icon="off" title="隐藏界面"></button>
+  </aside>
+  <button id="reveal" class="circle glass" data-icon="eye" hidden title="显示界面"></button>
+  <button hidden id="detail-button" class="glass"></button>
+  <footer>
+    <button id="board" disabled><span class="orbit" data-icon="play"></span>开始漫游</button>
+    <nav id="views" aria-label="推荐视点"></nav>
+    <div id="layers" role="group" aria-label="场景图层">
+      <button id="tags" aria-pressed="true" data-icon="pin">标注</button>
+      <button id="map-toggle" data-icon="map" aria-expanded="false" aria-controls="map">地图</button>
+    </div>
+    <div id="voyage" class="glass" hidden>
+      <button id="playing" data-icon="pause" title="暂停"></button>
+      <div class="progress">
+        <div><span id="route" data-i18n-skip></span><span id="distance" data-i18n-skip></span><span id="elapsed" data-i18n-skip></span></div>
+        <input id="position" type="range" min="0" step="any" value="0" aria-label="游线进度">
+      </div>
+      <button id="speed" title="播放速度">1×</button>
+      <button id="exit" data-icon="x" title="结束游览"></button>
+    </div>
+  </footer>
+  <div id="state" role="status">正在载入三维场景…</div>
+  <section id="map" class="sheet" aria-label="游览地图" hidden>
+    <button id="map-close" class="dismiss" data-icon="x" title="关闭"></button>
+    <h2>游览地图</h2>
+    <svg id="plan" viewBox="0 0 300 159" aria-hidden="true">
+      <g id="features"></g>
+      <path id="track" fill="none" stroke="#ffd685" stroke-width="2.4" stroke-linejoin="round"/>
+      <g id="dots"></g>
+      <g id="cursor"><path d="M0 0L-5-14H5Z" fill="#fff0bc" opacity=".78"/><circle r="4" fill="#ffe3a3" stroke="#552e13" stroke-width="1.5"/></g>
+    </svg>
+    <div id="map-pins"></div>
+  </section>
+  <article id="detail" class="sheet" hidden>
+    <button class="dismiss" data-icon="x" title="返回原视角"></button>
+    <h2></h2><p></p><button id="return">返回原视角</button>
+  </article>
+  <dialog id="record" class="sheet" aria-label="景区档案">
+    <button id="close" class="dismiss" data-icon="x" title="关闭"></button>
+    <div class="eyebrow" data-icon="map">景区档案</div>
+    <h2>__TITLE__</h2><p id="intro"></p>
+    <h3>游览方式</h3><p class="live">拖动环顾，滚轮或双指缩放。点标注近观，按 Esc 返回。按 M 打开地图，点站名跳转。</p>
+    <p class="static">当前设备显示静态预览，可切换下方视点。</p>
+    <h3>关于模型</h3><p>地形与路线参考公开地图，局部路段、建筑和植被为模拟，不用于导航或测量。</p>
+    <details id="credits"><summary>数据与素材来源</summary><p>__SOURCES__</p></details>
+  </dialog>
+</main><script>/*APP*/</script>
+</body></html>

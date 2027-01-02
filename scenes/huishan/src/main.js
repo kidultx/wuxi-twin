@@ -1,3 +1,4 @@
-import {startHeritageScene} from '../../../shared/heritage-scene.js'
-import config from './settings.js'
-startHeritageScene(config)
+import { startScene } from '../../../shared/foothills/viewer.js'
+import * as config from './settings.js'
+import * as district from './district.js'
+startScene(config, district)

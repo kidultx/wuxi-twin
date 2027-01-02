@@ -4,6 +4,7 @@ import dawn from './assets/sky0.webp'
 import day from './assets/sky1.webp'
 import dusk from './assets/sky2.webp'
 import atlas from './assets/foliage.webp'
+import {createRefinedPass} from './refined-pass.js'
 
 const common = `
 uniform vec3 sun, keyTint, fillTint, fogColor;
@@ -55,6 +56,12 @@ vec3 aerial(vec3 col,vec3 P) {
   float k=(max(0.,d-25.)*.00039+mist+valley*.135)*(1.-high*.63);
   k+=max(0.,d-3200.)*.000045;
   k+=hazeDensity*(.13*smoothstep(16.,97.,d)+2.9*smoothstep(85.,286.,d));
+  #ifdef REFINED
+    // Reduce the synthetic green veil on long aerial views, retain soft
+    // atmospheric perspective and warm forward scattering on distant ridges.
+    k*=.79;
+    k+=.09*smoothstep(180.,580.,d)*(1.-smoothstep(580.,1300.,d))*(1.-smoothstep(12.,118.,P.y));
+  #endif
   vec3 haze=mix(fogColor*vec3(.72,.885,.995),fogColor,smoothstep(500.,5100.,d))+.24*glow*keyTint;
   return mix(col,haze,1.-exp(-k));
 }
@@ -115,11 +122,52 @@ void main(){
     float detailNoise=fbm(p*5.);
     base*=.91+.17*detailNoise+.111*(noise(p*114.)-.5);
   #endif
+  #if defined(REFINED) && !defined(SIGN) && !defined(GLOW)
+    // Blend material families from original per-face colours and orientation.
+    // Frequencies use metres; the detail stays fixed on the model as it moves.
+    float luminance=dot(C,vec3(.2126,.7152,.0722));
+    float chroma=max(C.r,max(C.g,C.b))-min(C.r,min(C.g,C.b));
+    float vertical=1.-smoothstep(.22,.83,abs(n.y));
+    float green=smoothstep(.014,.12,C.g-max(C.r,C.b));
+    float purple=smoothstep(.012,.13,C.b-C.g)*smoothstep(.015,.14,C.r-C.g);
+    float organic=sat(green+purple);
+    float pale=smoothstep(.45,.68,luminance)*(1.-smoothstep(.08,.27,chroma))*(1.-organic);
+    float timber=smoothstep(.025,.11,C.r-C.b)*(1.-smoothstep(.36,.64,luminance))*vertical*(1.-organic);
+    float tile=(1.-smoothstep(.25,.55,luminance))*(1.-smoothstep(.07,.18,chroma))*(1.-organic)*(1.-vertical*.55);
+    float stone=(1.-organic)*(1.-timber)*smoothstep(.26,.55,luminance)*(1.-pale*vertical*.82);
+    vec2 wallUV=vec2(P.x*abs(n.z)+P.z*abs(n.x),P.y);
+    vec2 planeUV=mix(P.xz,wallUV,vertical);
+    float micro=noise(planeUV*140.)-.5;
+    float aggregate=fbm(planeUV*17.)-.5;
+    float stain=fbm(planeUV*vec2(1.2,.16)+31.)-.5;
+    float weather=fbm(planeUV*.72+7.)-.5;
+    float fleck=noise(planeUV*61.+11.);
+    vec3 variation=vec3(1.);
+    variation*=1.+stone*(.29*aggregate+.11*micro+.17*weather);
+    variation*=1.+pale*vertical*(.17*aggregate+.13*stain+.14*weather);
+    float grainLine=fbm(wallUV*vec2(31.,1.4)+3.)-.5;
+    variation*=1.+timber*(.32*grainLine+.20*weather+.10*micro);
+    variation*=1.+tile*(.27*aggregate+.13*micro+.19*weather);
+    variation*=1.+organic*(.32*aggregate+.13*weather+.12*micro);
+    base*=variation;
+    base+=stone*vec3(.020,.023,.021)*smoothstep(.78,.99,fleck)*(1.-organic);
+    // Very subtle mineral/wood roughness response. No shiny plastic walls.
+    vec3 V=normalize(cameraPosition-P);
+    vec3 H=normalize(V+sun);
+    float sheen=(.017*stone+.038*tile+.025*timber)*pow(sat(dot(n,H)),19.)*vis;
+    base+=keyTint*sheen;
+  #endif
   if(season>2.5 && P.y>.2){
     float coat=smoothstep(.42,.81,n.y+(fbm(p*1.24)-.5)*.68);
     base=mix(base,vec3(.89,.925,.978),coat*.96);
   }
   vec3 lit=fillTint*(.50+.085*n.y)+keyTint*(b*.63+.025);
+  #ifdef REFINED
+    // Slightly cooler, deeper shadowed recesses and warm direct illumination.
+    float skyView=.40+.15*max(0.,n.y);
+    vec3 bounce=vec3(.080,.068,.048)*sat(1.-n.y);
+    lit=fillTint*(skyView+bounce)+keyTint*(b*.76+.026);
+  #endif
   vec3 c=base*lit;
   #ifdef PATH
     vec2 q=abs(fract(st)-.5);
@@ -198,6 +246,15 @@ void main(){
   col+=vec3(.00,.035,.071)*fillTint;
   col+=back*keyTint*ao*base*.37;
   col*=.72+.28*vis;
+  #ifdef REFINED
+    // Leaf atlas stores the canopy's self-occlusion and approximate normals.
+    // Preserve dark inner branches, add edge translucency and sunlit crowns.
+    float fleck=fbm(P.xz*9.+P.y*vec2(.7,1.9))-.5;
+    float tip=smoothstep(.64,.98,occ)*(.34+.66*sunlit);
+    col*=.83+.22*occ+.15*fleck;
+    col+=base*keyTint*(.18*tip*vis+.13*back*occ);
+    col=mix(col,col*vec3(.90,.97,1.07),.24*(1.-vis));
+  #endif
   if(cherry>.5){
     vec3 pink=base*mix(vec3(.63,.52,.62),vec3(1.04,1.,1.02),occ);
     col=pink*(fillTint*vec3(.735,.739,.772)+keyTint*(.19+.39*k))*(.85+.15*vis);
@@ -277,7 +334,7 @@ const modes = [
   [[-0.9, 0.29, 0.26], [1.31, 0.82, 0.47], [1.02, 0.885, 0.994], [1, 0.811, 0.647], 2, 0.855, 0],
   [[-0.8, 0.32, -0.5], [0.43, 0.53, 0.78], [0.26, 0.34, 0.51], [0.119, 0.219, 0.358], 1, 0.527, 1]
 ]
-export async function makeWorld(renderer, scene, { lights = '', lighting = modes, canal = false } = {}) {
+export async function makeWorld(renderer, scene, { lights = '', lighting = modes, canal = false, water: hasWater = true, waterGeometry, refined = false } = {}) {
   const rnd = random(),
     loader = new T.TextureLoader()
   const [trees, ...skies] = await Promise.all([atlas, dawn, day, dusk].map((url) => loader.loadAsync(url)))
@@ -293,7 +350,7 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
   noise.wrapS = noise.wrapT = T.RepeatWrapping
   noise.generateMipmaps = true
   noise.needsUpdate = true
-  const size = 2048,
+  const size = refined ? 3072 : 2048,
     shadow = new T.WebGLRenderTarget(size, size)
   shadow.depthTexture = new T.DepthTexture(size, size, T.UnsignedIntType)
   const ortho = new T.OrthographicCamera(-1, 1, 1, -1, 1, 1250)
@@ -346,6 +403,7 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
     new T.SphereGeometry(15500, 40, 26),
     new T.ShaderMaterial({
       uniforms,
+      defines: refined ? { REFINED: 1 } : {},
       side: T.BackSide,
       depthWrite: false,
       vertexShader: `
@@ -372,7 +430,7 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
       vertexShader: vertex,
       fragmentShader: surface.replace('/*SCENE_LIGHTS*/', () => lights),
       side: kind === 'LAND' ? T.FrontSide : T.DoubleSide,
-      defines: kind === 'GLOW' ? { MODEL: 1, GLOW: 1 } : { [kind]: 1 },
+      defines: { ...(kind === 'GLOW' ? { MODEL: 1, GLOW: 1 } : { [kind]: 1 }), ...(refined ? { REFINED: 1 } : {}) },
       vertexColors: true
     })
     if (!detail) materials[kind] = mat
@@ -382,6 +440,7 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
     uniforms,
     vertexShader: leafVertex,
     fragmentShader: leafFragment,
+    defines: refined ? { REFINED: 1 } : {},
     side: T.DoubleSide
   })
   function mesh(geo, kind, casts = true) {
@@ -402,17 +461,18 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
     return group
   }
   const water = new T.Mesh(
-    new T.PlaneGeometry(29000, 29000),
+    waterGeometry || new T.PlaneGeometry(29000, 29000),
     new T.ShaderMaterial({
       uniforms,
-      defines: canal ? { CANAL: 1 } : {},
+      defines: { ...(canal ? { CANAL: 1 } : {}), ...(refined ? { REFINED: 1 } : {}) },
       vertexShader: waterVertex,
       fragmentShader: waterPixel
     })
   )
-  water.rotation.x = -PI / 2
+  if (!waterGeometry) water.rotation.x = -PI / 2
   water.renderOrder = 2
-  scene.add(water)
+  if (hasWater) scene.add(water)
+  const finishPass = refined ? createRefinedPass(renderer) : null
   function draw(cam, target, radius, t, force = false) {
     uniforms.clockT.value = t
     const range = radius < 70 ? 104 : radius < 200 ? 295 : radius < 530 ? 752 : 1350
@@ -434,22 +494,25 @@ export async function makeWorld(renderer, scene, { lights = '', lighting = modes
       uniforms.depthMap.value = shadow.depthTexture
       uniforms.shadowPass.value = false
     }
-    const width = clamp(Math.round(renderer.domElement.width * 0.63), 320, 1280)
-    reflected.setSize(width, Math.round(width / cam.aspect))
-    mirrorCam.copy(cam)
-    mirrorCam.position.y *= -1
-    mirrorCam.up.set(0, -1, 0)
-    mirrorCam.lookAt(target.x, -target.y, target.z)
-    mirrorCam.updateMatrixWorld(true)
-    u.mirrorMatrix.multiplyMatrices(mirrorCam.projectionMatrix, mirrorCam.matrixWorldInverse)
-    water.visible = false
-    uniforms.mirror.value = 1
-    renderer.setRenderTarget(reflected)
-    renderer.render(scene, mirrorCam)
-    water.visible = true
-    uniforms.mirror.value = 0
+    if (hasWater) {
+      const width = clamp(Math.round(renderer.domElement.width * 0.63), 320, 1280)
+      reflected.setSize(width, Math.round(width / cam.aspect))
+      mirrorCam.copy(cam)
+      mirrorCam.position.y *= -1
+      mirrorCam.up.set(0, -1, 0)
+      mirrorCam.lookAt(target.x, -target.y, target.z)
+      mirrorCam.updateMatrixWorld(true)
+      u.mirrorMatrix.multiplyMatrices(mirrorCam.projectionMatrix, mirrorCam.matrixWorldInverse)
+      water.visible = false
+      uniforms.mirror.value = 1
+      renderer.setRenderTarget(reflected)
+      renderer.render(scene, mirrorCam)
+      water.visible = true
+      uniforms.mirror.value = 0
+    }
     renderer.setRenderTarget(null)
-    renderer.render(scene, cam)
+    if (finishPass) finishPass.render(scene, cam)
+    else renderer.render(scene, cam)
   }
   return { draw, mode, mesh, material, prep, uniforms, common }
 }

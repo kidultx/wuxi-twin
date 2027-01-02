@@ -224,5 +224,146 @@ export function landmarks({
       path('M77 121H134M88 125H125', 'none', '#ffdaa3', 2.7)
     )
   }
-  return { 'jichang-garden': garden(), 'lihu-wheel': ferris(), nianhuawan: town() }
+  function canalStreet() {
+    const lamp = (x, y, s) =>
+      group(
+        x,
+        y,
+        s,
+        path('M0-14V17', 'none', '#7b3828', 2.5) +
+          oval(0, 0, 9.5, 10, '#aa3120') +
+          oval(0, -1, 7, 9, '#f46026') +
+          oval(0, -1, 4.5, 8, '#ffb44a') +
+          path('M-4-10H4M-4 9H4', 'none', gold, 2.6)
+      )
+    const gate = group(
+      100,
+      51,
+      1,
+      path('M-39 1V56H-33V1M-22-9V55H-15V-9M15-9V55H22V-9M33 1V56H39V1', '#9e4126') +
+        path('M-42 6H42V18H-42Z', '#b04a29') +
+        path('M-43 8H43M-43 16H43M-36 12H36', 'none', '#fcd089', 1.8) +
+        roof(-31, 4, 0.5) +
+        roof(31, 4, 0.5) +
+        path('M-24-9H24V10H-24Z', '#c26434') +
+        roof(0, -10, 0.86) +
+        path('M-15-5H15V8H-15Z', ink, gold, 2) +
+        path(
+          'M-12-2h7m-3-1v3m-3 5V0h6v5m-5-3h4m-2 0v3M-1-3v8l2-1M-3 1h6M2-3L0-1m0 2 3 4M6-3 4-1m2 1L4 2m1-1v4m2-7h3m-1-1v3M7 0h3M7 2h3m-1 0v2M7 4h3m1-6h2m-2 2h2m-1 0v5',
+          'none',
+          ivory,
+          0.8
+        ) +
+        lamp(-28, 26, 0.58) +
+        lamp(28, 26, 0.58)
+    )
+    const boat = group(
+      117,
+      116,
+      1,
+      path('M-37-6Q-6 0 38-7L31 1H-29Z', '#70361e', ink, 1.5) +
+        path('M-22-6V-19H21V-6Z', '#ffba60') +
+        row(6, (i) => path('M' + (i * 8 - 20) + '-18v13', 'none', '#752e22', 2.4)) +
+        path('M-28-17Q-22-27-12-26H12Q22-27 27-17Z', ink) +
+        path('M-26-17H26M-29-4H32', 'none', '#efa649', 1.6) +
+        lamp(25, -10, 0.4)
+    )
+    return (
+      oval(107, 72, 77, 56, '#335975') +
+      oval(129, 37, 21, 21, '#ffdd93') +
+      tree(54, 96, 1.05, dusk) +
+      tree(165, 89, 1.26, cedar) +
+      water() +
+      path('M11 98L95 94 43 117 17 112ZM201 96L133 93 174 115 196 111Z', '#988677') +
+      houses(152, 55, 0.82) +
+      gate +
+      houses(39, 51, 1) +
+      houses(174, 70, 0.63) +
+      tree(16, 107, 0.47, cedar) +
+      tree(191, 104, 0.48, cedar) +
+      path('M12 30Q46 58 90 23M152 28Q175 49 198 37', 'none', ink, 1.7) +
+      lamp(23, 45, 0.89) +
+      lamp(46, 49, 0.76) +
+      lamp(68, 44, 0.61) +
+      lamp(179, 49, 0.9) +
+      boat +
+      path('M81 122h49m-23 4h31M42 116h20', 'none', '#ffce76', 2.8)
+    )
+  }
+  function xuelang() {
+    const hall = row(5, (i) => {
+      const y = 21 + 12 * i,
+        k = 0.5 + 0.073 * i
+      return group(
+        92,
+        y,
+        k,
+        path('M-30 1H30V19H-30Z', '#873e2a') +
+          row(7, (j) => path('M' + (j * 8 - 24) + ' 4v11', 'none', '#ffd990', 3.8)) +
+          path('M-37 12H37M-36 17H36', 'none', ink, 2.5) +
+          roof(0, 0, 1) +
+          path('M-28 9H28', 'none', gold, 1.3)
+      )
+    })
+    const mill = group(
+      151,
+      82,
+      0.95,
+      path('M-13 15L-8-20H8L13 15Z', '#c95734') +
+        path('M-13-19L0-34 13-19Z', ink) +
+        path('M-4 13V3A4 4 0 0 1 4 3V13', ink) +
+        row(
+          4,
+          (i) =>
+            '<g transform="translate(0 -14) rotate(' +
+            (i * 90 + 32) +
+            ')">' +
+            path('M0 0V-30L8-30V-8H0Z', ivory, ink, 1.2) +
+            path('M0-14H8M0-21H8M0-27H8', 'none', '#a48664', 1.4) +
+            '</g>'
+        ) +
+        oval(0, -14, 3.6, 3.6, gold)
+    )
+    const meadow = path('M8 101Q48 66 145 88Q195 88 205 105Q193 132 97 129Q35 128 8 101Z', '#536e48', 'none')
+    const rows = row(9, (i) => {
+      const x = 15 + i * 20,
+        z = 63 + 10 * i
+      const point = (t) => [
+        n(z + (x - z) * t - 15 * Math.sin(t * Math.PI)),
+        n(89 + 5 * ((i - 4) / 4) ** 2 + t * (37 - 20 * ((i - 4) / 4) ** 2))
+      ]
+      return (
+        path('M' + point(0) + ' Q' + (x - 19) + ',99 ' + point(1), 'none', '#774f98', 9) +
+        row(13, (j) => {
+          const [u, v] = point(j / 13)
+          return (
+            oval(u, v, 4 + (3 * j) / 13, 2.6 + j / 9, ['#b293de', '#9d79c6', '#ceacec'][(i + j) % 3]) +
+            oval(u - 2, v - 1, 1.6, 0.85, '#f4cdf3') +
+            oval(u + 3, v + 1, 1.3, 1.3, '#68408a')
+          )
+        })
+      )
+    })
+    return (
+      oval(137, 32, 17, 17, '#f6a658') +
+      flying +
+      path('M11 99Q66 14 109 68Q153 39 199 98Z', '#84ad8d', 'none') +
+      hall +
+      path('M13 100Q64 46 133 84Q167 67 198 103Z', '#316354', 'none') +
+      tree(45, 91, 0.7) +
+      tree(71, 94, 0.48, cedar) +
+      tree(177, 94, 0.65) +
+      tree(123, 89, 0.41) +
+      mill +
+      meadow +
+      rows
+    )
+  }
+  return {
+    'jichang-garden': garden(),
+    'lihu-wheel': ferris(),
+    nianhuawan: town(),
+    'nanchang-street': canalStreet(),
+    'xuelang-mountain': xuelang()
+  }
 }

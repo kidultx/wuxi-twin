@@ -208,6 +208,8 @@ const SCENES = {
     '沿南长街穿过灯影与水巷，在清名桥外寻找码头、牌楼和运河两岸的生活。': 'Follow Nanchang Street through lantern-lit waterways, finding piers, paifangs, and everyday life along the Grand Canal beyond Qingming Bridge.'
   },
   'xuelang-mountain': {
+    花海茶山: 'Lavender and tea', '花海 · 贡茶 · 太湖': 'Flowers · Tribute tea · Taihu',
+    '从东麓薰衣草花田飞越横山寺与雪浪贡茶园，在天空之境看御茶楼倒影，沿山脊远眺太湖。': 'Fly over lavender fields, Hengshan Temple and tea gardens. See the Tea Pavilion reflected in the summit pool and look out over Taihu.',
     雪浪山: 'Xuelang Mountain', 花海茶园: 'Flower fields and tea gardens', '茶园　·　花海观景台': 'Tea gardens · Flower overlook',
     山脚花田: 'Foothill flower fields', 茶园坡道: 'Tea garden slope', 观景台: 'Scenic overlook', 雪浪阁: 'Xuelang Pavilion', 太湖远眺: 'Taihu panorama',
     茶园漫步: 'Tea garden walk', 花海观景台: 'Flower field overlook',

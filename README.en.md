@@ -11,15 +11,15 @@ Wuxi Twin is an open-source digital twin atlas for ten Wuxi attractions. Start b
 | Attraction | Online scene | What to explore |
 | --- | --- | --- |
 | [Yuantouzhu](scenes/yuantouzhu/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/yuantouzhu/index.html) | Seasons, Changchun Bridge, Taihu boats, and terrain measurement |
-| [Lingshan Buddha](scenes/lingshan/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/lingshan/index.html) | Buddha height, lotus pedestal, viewpoints, and orbit mode |
+| [Lingshan Buddha](scenes/lingshan/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/lingshan/index.html) | Select **Buddha face** to see the brows, lips and hair curls up close |
 | [Qingming Bridge](scenes/qingmingqiao/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/qingmingqiao/index.html) | Boat passage, canal views, and Nanchang Street walk |
 | [Jichang Garden](scenes/jichang-garden/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/jichang-garden/index.html) | Jinhui Pond, Seven Stars Bridge, and garden fish walk |
 | [Star of Taihu](scenes/lihu-wheel/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/lihu-wheel/index.html) | Cabins, lake views, night lighting, and a full wheel ride |
 | [Nianhua Bay](scenes/nianhuawan/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/nianhuawan/index.html) | Nianhua Pagoda, Xiangyue Flower Street, and lanterns |
-| [Huishan Ancient Town](scenes/huishan-ancient-town/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/huishan-ancient-town/index.html) | Ancestral halls, Cross Street, clay figurines, and Longguang Pagoda |
-| [Huishan Mountain](scenes/huishan/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/huishan/index.html) | Mountain trails, Listening Pines Pavilion, and city panoramas |
-| [Nanchang Street](scenes/nanchang-street/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/nanchang-street/index.html) | Canal piers, Qingming Bridge, river streets, and lantern night |
-| [Xuelang Mountain](scenes/xuelang-mountain/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/xuelang-mountain/index.html) | Tea gardens, flower fields, scenic overlooks, and Taihu views |
+| [Huishan Ancient Town](scenes/huishan-ancient-town/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/huishan-ancient-town/index.html) | Follow Qinyuan Street to the Longtou River and inspect the gates and ancestral halls on the way to Baoshan Bridge |
+| [Huishan Mountain](scenes/huishan/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/huishan/index.html) | Follow a simulated 2.75 km trail across all three peaks |
+| [Nanchang Street](scenes/nanchang-street/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/nanchang-street/index.html) | Walk the 1.32 km pedestrian section from Kuatang Bridge or explore the full 5.23 km street from Nanchang Bridge |
+| [Xuelang Mountain](scenes/xuelang-mountain/README.md) | [Open](https://kidultx.github.io/wuxi-twin/scenes/xuelang-mountain/index.html) | Take an 82-second flight over lavender fields and tea gardens, then see the imperial teahouse reflected in the summit pool |
 
 ## Multilingual interface
 
@@ -33,7 +33,7 @@ Run `npm run build`, then open `dist/index.html`. Keep the homepage and `scenes/
 - Select a landmark, then choose **Enter 3D scene**.
 - Use the scene switcher beside the Wuxi Twin mark to move between attractions.
 - Download a standalone HTML scene from the atlas. The downloaded file embeds its scene assets and hides the atlas navigation.
-- Shared scenes provide viewpoints, lighting modes, and a guided route. The four new heritage scenes use procedural geometry and the same language switch.
+- On Nanchang Street, start **Street walk** and choose **Old street** or **Full street**. Here and in both Huishan scenes, press **M** to jump to a stop on the map or use the speed control to walk at 4×, 12× or 32×.
 
 ## Run from source
 
@@ -74,6 +74,6 @@ docs/             viewer API, attribution, and preview documentation
 
 ## Data boundary and license
 
-This is a digital twin prototype for exploration and open-source development. Terrain, buildings, vegetation, lighting, boats, rides, and operational states are approximations or simulations. The new Huishan Ancient Town, Huishan Mountain, Nanchang Street, and Xuelang Mountain scenes are procedural concept reconstructions. They do not connect to live sensors and are unsuitable for navigation, engineering measurement, or operations decisions.
+This is a digital twin prototype for exploration and open-source development. Terrain, buildings, vegetation, lighting, boats, rides, and operational states are approximations or simulations. The scenes use local data and procedural models. They do not connect to live sensors and are unsuitable for navigation, engineering measurement, or operations decisions.
 
 Original code, landmark illustrations, and parameterized models use [MIT](LICENSE). Map data comes from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. See [Attribution](docs/ATTRIBUTION.md) for terrain, skies, fonts, and third-party libraries.
