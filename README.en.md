@@ -1,10 +1,18 @@
 # Wuxi Twin · 无锡漫游
 
-**[Open the online atlas](https://kidultx.github.io/wuxi-twin/)** · **[中文版](README.md)** · [Offline use](#offline-use) · [Run from source](#run-from-source) · [Add an attraction](CONTRIBUTING.md)
+**[Open the online atlas](https://kidultx.github.io/wuxi-twin/)** · **[中文版](README.md)** · [Watch the tour](https://kidultx.github.io/wuxi-twin/#tour) · [Offline use](#offline-use) · [Run from source](#run-from-source) · [Add an attraction](CONTRIBUTING.md)
 
 Wuxi Twin is an open-source digital twin atlas for ten Wuxi attractions. Start beside Taihu Lake, cross Qingming Bridge, explore Nanchang Street, or rise above Lihu. The scenes, map, fonts, previews, and runtime assets are bundled for offline use.
 
 [![Ten-scene Wuxi atlas](docs/atlas.jpg)](https://kidultx.github.io/wuxi-twin/)
+
+## Video tour
+
+<a href="https://kidultx.github.io/wuxi-twin/#tour"><img src="docs/tour.jpg" width="480" alt="Play the Wuxi Twin video tour, starting at Changchun Bridge"></a>
+
+[Watch online](https://kidultx.github.io/wuxi-twin/#tour) · [Download landscape MP4](https://github.com/kidultx/wuxi-twin/releases/download/tour-v1/Wuxi-Twin-PC.mp4) · [Download portrait MP4](https://github.com/kidultx/wuxi-twin/releases/download/tour-v1/Wuxi-Twin-Mobile.mp4)
+
+Both 52.5-second tours feature Mandarin narration, with separate camera framing for desktop and mobile. Use the play button on the atlas to switch formats. The video loads only when the player opens. For offline viewing, download an MP4 from [GitHub Releases](https://github.com/kidultx/wuxi-twin/releases/tag/tour-v1).
 
 ## Attractions
 

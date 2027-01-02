@@ -72,8 +72,11 @@
         <div class="tagline"><span>WUXI TWIN</span><i></i>景区数字孪生地图</div>
       </header>
       <nav>
+        <button id="watch" data-icon="play" title="观看介绍视频" aria-haspopup="dialog" aria-controls="film">
+          <span>十景短片</span>
+        </button>
         <button id="catalog" data-icon="map" title="景区目录" aria-haspopup="dialog" aria-controls="list">
-          景区目录
+          <span>景区目录</span>
         </button>
         <button id="language" class="language-toggle" title="切换到英文" aria-label="切换到英文">EN</button>
         <button
@@ -112,6 +115,17 @@
           </div>
         </div>
       </article>
+      <dialog id="film" aria-labelledby="film-title">
+        <button class="close" title="关闭" data-icon="x"></button>
+        <h3 id="film-title">十景短片</h3>
+        <video controls playsinline preload="none" aria-label="无锡漫游介绍视频"></video>
+        <p role="status" hidden>暂时无法播放，请检查网络或下载原片。</p>
+        <div class="film-options">
+          <button data-version="PC" aria-pressed="false">横屏</button>
+          <button data-version="Mobile" aria-pressed="false">竖屏</button>
+          <a target="_blank" rel="noopener">下载原片</a>
+        </div>
+      </dialog>
       <dialog id="list" aria-label="景区目录">
         <button class="close" title="关闭" data-icon="x"></button>
         <h3>景区目录</h3>

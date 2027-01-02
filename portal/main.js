@@ -2,6 +2,8 @@ import scenes from 'atlas:scenes'
 import { atlas } from './atlas.js'
 import { icon } from '../shared/icons.js'
 import { createLanguageToggle } from '../shared/i18n.js'
+import landscapePoster from './tour-pc.webp'
+import portraitPoster from './tour-mobile.webp'
 const $ = (q) => document.querySelector(q)
 const count = scenes.length
 const pad = (n) => String(n).padStart(2, '0')
@@ -75,7 +77,50 @@ function choose(i, hash = true) {
     }
   }
 }
+const film = $('#film')
+const video = $('#film video')
+const versions = film.querySelectorAll('[data-version]')
+const filmError = $('#film [role=status]')
+function playFilm(version) {
+  const url = 'https://github.com/kidultx/wuxi-twin/releases/download/tour-v1/Wuxi-Twin-' + version + '.mp4'
+  filmError.hidden = true
+  film.classList.toggle('portrait', version === 'Mobile')
+  for (const b of versions) b.setAttribute('aria-pressed', b.dataset.version === version)
+  $('#film a').href = url
+  video.poster = version === 'Mobile' ? portraitPoster : landscapePoster
+  video.src = url
+  // A direct link can open without a user gesture. Leave native controls available.
+  video.play().catch((error) => {
+    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') filmError.hidden = false
+  })
+}
+function openFilm() {
+  film.showModal()
+  playFilm(matchMedia('(orientation: portrait)').matches ? 'Mobile' : 'PC')
+}
+$('#watch').onclick = openFilm
+for (const b of versions) {
+  b.onclick = () => {
+    if (b.getAttribute('aria-pressed') !== 'true') playFilm(b.dataset.version)
+  }
+}
+video.onerror = () => {
+  if (film.open) filmError.hidden = false
+}
+film.onclose = () => {
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+  if (location.hash === '#tour') history.replaceState(null, '', '#' + scenes[current].id)
+}
+
 function sync() {
+  if (location.hash === '#tour') {
+    if (current < 0) choose(0, false)
+    if (!film.open) openFilm()
+    return
+  }
+  if (film.open) film.close()
   choose(
     Math.max(
       0,

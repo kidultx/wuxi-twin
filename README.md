@@ -2,11 +2,19 @@
 
 **[English](README.en.md)**
 
-**[打开在线地图](https://kidultx.github.io/wuxi-twin/)**　·　[离线游览](#离线游览)　·　[从源码运行](#从源码运行)　·　[添加景区](CONTRIBUTING.md)
+**[打开在线地图](https://kidultx.github.io/wuxi-twin/)**　·　[观看十景短片](https://kidultx.github.io/wuxi-twin/#tour)　·　[离线游览](#离线游览)　·　[从源码运行](#从源码运行)　·　[添加景区](CONTRIBUTING.md)
 
-从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接十处三维景区。所有模型、地图、字体和纹理随网页加载，解压后就能离线使用。
+从太湖边的长春桥出发，乘船穿过清名桥，或到蠡湖上空看夜景。无锡漫游用一张可缩放的城市地图连接十处三维景区。漫游所需的模型、地图、字体和纹理随网页加载，解压后就能离线使用。
 
 [![十景总图，点击打开无锡漫游](docs/atlas.jpg)](https://kidultx.github.io/wuxi-twin/)
+
+## 十景短片
+
+<a href="https://kidultx.github.io/wuxi-twin/#tour"><img src="docs/tour.jpg" width="480" alt="播放无锡漫游十景短片，封面为鼋头渚长春桥"></a>
+
+[在线播放](https://kidultx.github.io/wuxi-twin/#tour) · [下载电脑横屏版](https://github.com/kidultx/wuxi-twin/releases/download/tour-v1/Wuxi-Twin-PC.mp4) · [下载手机竖屏版](https://github.com/kidultx/wuxi-twin/releases/download/tour-v1/Wuxi-Twin-Mobile.mp4)
+
+两版分别按横屏和竖屏取景，时长均为 52.5 秒，配有普通话童声解说。点击地图上的播放按钮可切换画幅。视频仅在打开播放器时联网加载，离线观看请先从 [GitHub Releases](https://github.com/kidultx/wuxi-twin/releases/tag/tour-v1) 下载 MP4。
 
 ## 先去哪里
 

@@ -68,6 +68,7 @@ try {
   await page.waitForTimeout(550)
   await capture(page, 'home')
   assert.equal(await page.locator('.pin').count(), scenes.length)
+  assert.equal(await page.getAttribute('#film video', 'src'), null)
   await page.click('#in')
   await page.waitForSelector('#out:enabled')
   await page.click('#reset')
@@ -154,6 +155,7 @@ try {
   for (const [width, height] of [
     [390, 844],
     [375, 667],
+    [360, 640],
     [768, 1024],
     [1024, 768],
     [844, 390],
@@ -166,7 +168,7 @@ try {
     await page.waitForTimeout(390)
     await capture(page, 'map-' + width)
     const visible = await page.evaluate(() =>
-      [...document.querySelectorAll('.pin span,#enter,#download,#catalog,h1,h2')].every((el) => {
+      [...document.querySelectorAll('.pin span,#enter,#download,nav button,h1,h2')].every((el) => {
         const r = el.getBoundingClientRect()
         if (
           el.matches('.pin span') &&
@@ -235,6 +237,26 @@ try {
   }
   await small.close()
   assert.deepEqual(errors, [])
+
+  // A tour is the only network feature. Exercise its offline state separately.
+  const tour = await browser.newPage({ offline: true, viewport: { width: 390, height: 844 } })
+  await tour.goto(url + '#tour')
+  await tour.waitForSelector('#film[open]')
+  assert.match(await tour.getAttribute('#film video', 'src'), /Wuxi-Twin-Mobile\.mp4$/)
+  await tour.click('#film [data-version=PC]')
+  const download = await tour.getAttribute('#film a', 'href')
+  assert.match(download, /Wuxi-Twin-PC\.mp4$/)
+  assert.equal(await tour.getAttribute('#film video', 'src'), download)
+  await tour.waitForSelector('#film [role=status]:visible')
+  await tour.keyboard.press('Escape')
+  await tour.waitForSelector('#film video[src]', { state: 'detached' })
+  await tour.setViewportSize({ width: 1280, height: 800 })
+  await tour.click('#language')
+  await tour.click('#watch')
+  assert.equal(await tour.innerText('#film-title'), 'Video tour')
+  assert.equal(await tour.getAttribute('#film video', 'src'), download)
+  await tour.click('#film .close')
+  await tour.close()
   console.log('Offline map, responsive layouts, scene switching, standalone files and WebGL fallback ✓')
 } finally {
   rmSync(temp, { recursive: true, force: true })

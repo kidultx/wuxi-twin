@@ -318,12 +318,17 @@ nav #language {
   font-size: 12px;
   letter-spacing: .08em;
 }
-nav #catalog {
+nav #catalog,
+nav #watch {
   width: auto;
   padding: 0 18px;
   border-radius: 24px;
   font-weight: 500;
   font-size: 14px;
+}
+#watch .play {
+  color: var(--rust);
+  width: 16px;
 }
 header,
 article {
@@ -681,6 +686,73 @@ dialog .fine {
 }
 dialog a {
   text-decoration: underline;
+}
+#film {
+  width: min(94vw, 952px);
+  max-height: 96dvh;
+  padding: 16px;
+}
+#film.portrait {
+  width: min(94vw, 480px);
+}
+#film h3 {
+  margin: 0 0 14px 4px;
+  font-size: 20px;
+  line-height: 32px;
+}
+#film .close {
+  top: 15px;
+  right: 16px;
+}
+#film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(96dvh - 136px);
+  background: #102522;
+  border-radius: 9px;
+}
+#film.portrait video {
+  aspect-ratio: 9 / 16;
+}
+#film p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#film:has([role='status']:not([hidden])) video {
+  max-height: max(90px, calc(96dvh - 213px));
+}
+.film-options {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.film-options button {
+  height: 36px;
+  border-radius: 20px;
+  padding: 0 clamp(8px, 3vw, 18px);
+}
+.film-options button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.film-options a {
+  margin-left: auto;
+  padding: 6px 3px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 960px) {
+  nav #watch {
+    width: auto;
+    aspect-ratio: 1;
+    padding: 0;
+  }
+  #watch span {
+    display: none;
+  }
 }
 @media (hover: hover) {
   .pin:hover img {
@@ -1324,5 +1396,61 @@ h2,
   }
   .browse {
     top: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  nav #catalog {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+  #catalog span {
+    display: none;
+  }
+  .film-options {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .film-options button {
+    padding: 0 7px;
+  }
+}
+@media (min-width: 620px) and (max-width: 690px) and (orientation: portrait) {
+  html:lang(en) .brand h1 {
+    font-size: 43px;
+  }
+}
+/* Keep all four actions clear of the wordmark on narrow phones. */
+@media (max-width: 520px) and (orientation: portrait) {
+  nav {
+    right: 10px;
+    gap: 5px;
+  }
+  nav #language {
+    min-width: 34px;
+    padding: 0 6px;
+  }
+  header {
+    padding-inline: 12px;
+  }
+  .brand h1 {
+    font-size: clamp(26px, 8.8vw, 37px);
+  }
+  :lang(en) .brand h1 {
+    font-size: clamp(24px, 7.8vw, 34px);
+  }
+  :lang(en) .tagline span,
+  :lang(en) .tagline i {
+    display: none;
+  }
+}
+@media (max-width: 350px) and (orientation: portrait) {
+  .brand b,
+  .tagline span,
+  .tagline i {
+    display: none;
+  }
+  .tagline {
+    font-size: 8px;
   }
 }

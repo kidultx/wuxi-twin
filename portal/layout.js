@@ -16,9 +16,10 @@ const overlap = (a, b, pad = 0) =>
   Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) + pad)
 export function layout(points, width, height, obstacles, scale) {
   const small = width < 600 || height < 520
+  const compact = width < 700 && height < 610
   const max = small ? 128 : 216
   const size = clamp(
-    Math.min(width * (small ? 0.224 : 0.184), height * (small ? 0.181 : 0.185)) * scale,
+    Math.min(width * (small ? 0.224 : 0.184), height * (compact ? 0.158 : 0.185)) * scale,
     56,
     max
   )
@@ -57,12 +58,15 @@ export function layout(points, width, height, obstacles, scale) {
       // A near-vertical, short line reads best. Allow a marker on the other
       // side of its dot if keeping it above would cover another name or pin.
       let cost = extra + dx * dx * 2.4 + Math.abs(dx) * 0.23 + Math.abs(dy) * 0.87 + Math.abs(y - t) / h
-      for (const busy of obstacles) cost += overlap(box, busy, 6) * 1.25
+      const label = rect(x, box.y1 - labelH / 2, Math.min(w, p.chars * type * 1.09 + 16), labelH)
+      for (const busy of obstacles) {
+        cost += overlap(box, busy, 6) * 1.25 + overlap(label, busy) * 20
+      }
       for (const dot of dots) {
         const hit = overlap(box, dot, 0.5)
         if (hit) cost += 10000 + hit * 20
       }
-      candidates.push({ ...box, cost, id: p.id, x: p.x, y: p.y })
+      candidates.push({ ...box, label, cost, id: p.id, x: p.x, y: p.y })
     }
     const next = []
     for (const item of beam) {
@@ -70,6 +74,9 @@ export function layout(points, width, height, obstacles, scale) {
         let cost = item.cost + choice.cost
         for (const b of item.list) {
           cost += overlap(b, choice, space) * 0.07 + overlap(b, choice) * 1.05
+          // The middle of a name must stay tappable even when illustrations crowd together.
+          if (small && Math.abs(b.cx - choice.cx) < w && Math.abs(b.cy - choice.cy) < h)
+            cost += 12 * (overlap(b.label, choice) + overlap(b, choice.label))
           // Keep the placards in geographic left-to-right order within a row.
           if (Math.abs(b.y - choice.y) < h * 0.46 && (b.cx - choice.cx) * (b.x - choice.x) < 0) cost += 3
         }
